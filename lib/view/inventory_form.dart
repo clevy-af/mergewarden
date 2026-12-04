@@ -53,163 +53,20 @@ class _InventoryPopupState extends State<InventoryPopup> {
                   children: [
                     _buildHeader(),
                     const Divider(height: 32, color: Color(0xFFE0D8C3)),
-                    Builder(
-
-                        builder: (context) {
-                          List<Widget> children=[];
-                          for (var entry in  tempInventory.entries){
-                            children.add(_InventoryCard(
-                              level: entry.key,
-                              maxCount: widget.inventory.firstWhere((element) => element.stage==entry.key,orElse: () => Inventory(stage: entry.key, count: 0, potions: 0)).count,
-                              isWildlife: widget.isWildlife,
-                              chainId: widget.chainID,
-                              count: entry.value,
-                              stageName:MergeCalculator.stageName(widget.chainID,entry.key,widget.isWildlife) ,
-                              onChanged: (newVal) {
-                                setState(() => tempInventory[entry.key] = newVal);
-                              },
-                            ));
-                          }
-                          children.add( Container(
-                            width: 210,
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xFFE0D8C3)),
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Builder(
-
-                                    builder: (context) {
-
-                                      Iterable stages=[];
-                                      if(widget.chainID==null) {
-                                        return Semantics(
-                                        label: 'Update Inventory TextField',
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: TextFormField(
-                                            keyboardType: TextInputType.number,
-                                            decoration: InputDecoration(
-                                              hintText: 'Enter stage of item',
-                                              labelText: 'Item Stage',
-                                              border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(15.0),
-                                                  borderSide: BorderSide()
-                                              ),
-                                            ),
-                                            controller: stageController,
-                                          ),
-                                        ),
-                                      );
-                                      }
-                                      else {
-                                        if (widget.isWildlife) {
-                                          stages = wildlifeStages.sublist(0,
-                                              wildlifeStages.indexWhere((
-                                                  value) =>
-                                              value['stage'] ==
-                                                  widget.targetStage,));
-                                        }
-                                        else {
-                                          stages = chainItems[widget.chainID]
-                                              ?.sublist(
-                                              0, widget.targetStage) ?? [];
-                                        }
-                                        // print(stages);
-                                        if (stages.isNotEmpty || widget.isWildlife) {
-                                          return Container(
-                                            decoration: BoxDecoration(
-                                                borderRadius: BorderRadius
-                                                    .circular(15.0),
-                                                border: Border.all(
-                                                    color: Color(0xFF000000),
-                                                    width: 0.6)
-                                            ),
-                                            margin: EdgeInsets.all(8),
-                                            child: DropdownButton<int>(
-                                                isExpanded: true,
-                                                dropdownColor: cLightBackground,
-                                                focusColor: cCreme,
-                                                value: int.tryParse(
-                                                    stageController.text),
-                                                underline: SizedBox(),
-                                                menuWidth: context.screenSize
-                                                    .width *
-                                                    (context.screenSize.width >
-                                                        kDesktopBreak
-                                                        ? 0.25
-                                                        : 0.6),
-                                                onChanged: (newValue) {
-                                                  if (newValue != null) {
-                                                    setState(() =>
-                                                    tempInventory[newValue] =
-                                                    1);
-                                                  }
-                                                },
-                                                items: stages.map((e) =>
-                                                    DropdownMenuItem<int>(
-                                                      value: e['stage'],
-                                                      child: Padding(
-                                                        padding: const EdgeInsets
-                                                            .symmetric(
-                                                            horizontal: 8.0),
-                                                        child: Text(
-                                                            "Stage ${e['stage']}: ${e['name']}"),
-                                                      ),
-                                                    )
-                                                ).toList()
-                                            ),
-                                          );
-                                        }
-                                        else {
-                                          return SizedBox();
-                                        }
-                                      }
-                                    }
-                                ),
-                                if(widget.chainID==null)
-                                  Builder(
-                                    builder: (context) {
-                                      return TextButton(
-                                        style: TextButton.styleFrom(
-                                          backgroundColor: cCard,
-                                        ),
-                                        // borderRadius: BorderRadius.circular(50),
-                                        onPressed: () {
-                                          if (stageController.text.isEmpty) {
-                                            return;
-                                          }
-                                          int? stage= int.tryParse(stageController.text);
-                                          if (stage!=null) {
-                                            setState(() =>
-                                            tempInventory[stage] =
-                                            1);
-                                          }
-                                          else {
-                                            stageController.clear();
-                                          }
-                                        },
-                                        child: Text('Submit',style: TextStyle(color: Colors.white),),
-                                      );
-                                    }
-                                  ),
-                                SizedBox(height: kMinInteractiveDimension,),
-                                Text(
-                                    '${widget.chainID==null?'Type':'Select'} a stage to add'
-                                ),
-                              ],
-                            ),
-                          ));
-                          return Wrap(
-                            spacing: 12,
-                            runSpacing: 12,
-                            children: children,
-                          );
-                        }
+                    InventoryBuilder(
+                      key: ObjectKey(tempInventory),
+                      stageController: stageController,
+                      addInventory: (p0) {
+                        setState(() => tempInventory[p0] = 1);
+                        // print('add me');
+                      },
+                      isWildlife: widget.isWildlife,
+                        chainId: widget.chainID,
+                        onChanged: (index,newVal) {
+                          setState(() => tempInventory[index] = newVal);
+                          },
+                      inventory: tempInventory,
+                      maxCount: widget.inventory.map((element) =>element.count ).toList().asMap(),
                     ),
                     const SizedBox(height: kMinInteractiveDimension),
 
@@ -265,7 +122,7 @@ class _InventoryPopupState extends State<InventoryPopup> {
                   const Text('\t- Target Stage Item image and name will be displayed.'),
                   const Text('\t- Update Inventory: Add/subtract your inventory items to adjust your progress. PS:This adds/subtracts per submit, and will auto-update other stages to accommodate the item(eg. adding 5 stage 2s would update stage 3: 2, stage 2: 5, stage 1: 13.)'),
                   const Text('\t- Steppers (+/-): To change 1 quantity tap once. To change multiple, tap and hold, the longer you hold the faster the stepper will count.'),
-                  const Text('\t- To Reset/ Start over,either subtract/add inversely. Eg, you added 5 stage 2s incorrectly, subtract 5 stage 2s to counter it. You could also use Reset from goal screen, but that would change all stage progress to 0.'),
+                  const Text('\t- To Reset/ Start over, use Reset from goal screen, but note that it would put all stages progress to 0.'),
                   const Divider(height: 20),
                   const Text('• To submit, click Update Calculation:'),
                   const Text('\t- You should see the entered amount added(if some already present) to the level card.'),
@@ -317,6 +174,168 @@ class _InventoryPopupState extends State<InventoryPopup> {
   }
 
 }
+
+class InventoryBuilder extends StatelessWidget {
+  const InventoryBuilder({super.key,this.inventory=const{}, required this.chainId, required this.onChanged, this.maxCount, required this.isWildlife, required this.addInventory, required this.stageController, this.maxStages});
+  final Map<int, int> inventory;
+  final Map<int, int>? maxCount;
+  final int? maxStages;
+  final bool isWildlife;
+  final String? chainId;
+  final TextEditingController stageController;
+  final void Function(int,int) onChanged;
+  final void Function(int) addInventory;
+
+  @override
+  Widget build(BuildContext context) {
+    if(chainId==null ) return SizedBox();
+    List<Widget> children=[];
+    for (var entry in  inventory.entries){
+      children.add(_InventoryCard(
+        level: entry.key,
+        maxCount: 1000,
+        isWildlife: false,
+        chainId: chainId,
+        onChanged:(value) =>  onChanged(entry.key,value),
+        count: entry.value,
+        stageName:MergeCalculator.stageName(chainId,entry.key,false) ,
+      ));
+    }
+    children.add( Container(
+      width: 210,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE0D8C3)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Builder(
+
+              builder: (context) {
+                var maxStageCount = (maxCount?.keys.toSet().last??maxStages??0);
+
+                Iterable stages=[];
+                if(chainId==null) {
+                  return Semantics(
+                    label: 'Update Inventory TextField',
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: TextFormField(
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          hintText: 'Enter stage of item',
+                          labelText: 'Item Stage',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(15.0),
+                              borderSide: BorderSide()
+                          ),
+                        ),
+                        controller: stageController,
+                      ),
+                    ),
+                  );
+                }
+                else {
+                  if (isWildlife) {
+                    stages = wildlifeStages.sublist(0,
+                        wildlifeStages.indexWhere((
+                            value) {
+                          return value['stage'] ==
+                              maxStageCount+1;
+                        },));
+                  }
+                  else {
+                    stages = chainItems[chainId]?.sublist(0, maxStageCount+1) ?? [];
+                  }
+                  // print(stages);
+                  if (stages.isNotEmpty || isWildlife) {
+                    return Container(
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius
+                              .circular(15.0),
+                          border: Border.all(
+                              color: Color(0xFF000000),
+                              width: 0.6)
+                      ),
+                      margin: EdgeInsets.all(8),
+                      child: DropdownButton<int>(
+                          isExpanded: true,
+                          dropdownColor: cLightBackground,
+                          focusColor: cCreme,
+                          value: int.tryParse(stageController.text),
+                          underline: SizedBox(),
+                          menuWidth: context.screenSize.width * (context.screenSize.width >
+                              kDesktopBreak ? 0.25 : 0.6),
+                          onChanged:(value) {
+                            // print('changed:$value');
+                            if(value!=null) {
+                              addInventory(value);
+                            }
+                          },
+                          items: stages.map((e) =>
+                              DropdownMenuItem<int>(
+                                value: e['stage'],
+                                child: Padding(
+                                  padding: const EdgeInsets
+                                      .symmetric(
+                                      horizontal: 8.0),
+                                  child: Text(
+                                      "Stage ${e['stage']}: ${e['name']}"),
+                                ),
+                              )
+                          ).toList()
+                      ),
+                    );
+                  }
+                  else {
+                    return SizedBox();
+                  }
+                }
+              }
+          ),
+          if(chainId==null)
+            Builder(
+                builder: (context) {
+                  return TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: cCard,
+                    ),
+                    // borderRadius: BorderRadius.circular(50),
+                    onPressed: () {
+                      // print('stagecontroll: ${stageController.text}');
+                      if (stageController.text.isEmpty) {
+                        return;
+                      }
+                      int? stage= int.tryParse(stageController.text);
+                      if (stage!=null) {
+                        addInventory(stage);
+                      }
+                      else {
+                        stageController.clear();
+                      }
+                    },
+                    child: Text('Submit',style: TextStyle(color: Colors.white),),
+                  );
+                }
+            ),
+          SizedBox(height: kMinInteractiveDimension,),
+          Text(
+              '${chainId==null?'Type':'Select'} a stage to add'
+          ),
+        ],
+      ),
+    ));
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: children,
+    );
+  }
+}
+
 
 class _InventoryCard extends StatefulWidget {
   final int level;

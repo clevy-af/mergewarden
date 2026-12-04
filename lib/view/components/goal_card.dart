@@ -30,7 +30,6 @@ class CentralGoalCard extends StatefulWidget {
 
 class _CentralGoalCardState extends State<CentralGoalCard> {
   TargetItem? targetItem;
-  Map<int,int> inventoryItem={};
   TextEditingController chainController = TextEditingController();
   TextEditingController countController=TextEditingController();
   TextEditingController stageController=TextEditingController();
@@ -40,6 +39,7 @@ class _CentralGoalCardState extends State<CentralGoalCard> {
     targetItem=widget.goalData?.targetItem;
     super.initState();
   }
+
   @override
   void dispose() {
     chainController.dispose();
@@ -67,7 +67,7 @@ class _CentralGoalCardState extends State<CentralGoalCard> {
                 const Text('\t- Progress of completing this goal. If this shows 100%, it means you have enough to merge up to target, if you haven\'t already.'),
                 const Text('\t- Merge Preference: Merge5 if only by 5 checked, Optimum(merge5 & 3), if left unchecked in calculator screen.'),
                 const Text('\t- Potion: number of potions in total accounted to accomplish the goal.'),
-                const Text('\t- Update Inventory: Add/subtract your inventory items to adjust your progress. PS:This adds/subtracts per submit, and will auto-update other stages to accommodate the item(eg. adding 5 stage 2s would update stage 3: 2, stage 2: 5, stage 1: 13.)'),
+                const Text('\t- Update Inventory: Add your inventory items to adjust your progress. PS:This adds per submit, and will auto-update other stages to accommodate the item(eg. adding 5 stage 2s would update stage 3: 2, stage 2: 5, stage 1: 13.)'),
                 const Text('\t- Reset: Start over, like turning a new leaf.'),
                 const Text('\t- Delete: If you are done, you can remove this from goals to stop tracking it.'),
                 const Divider(height: 20),
@@ -99,7 +99,7 @@ class _CentralGoalCardState extends State<CentralGoalCard> {
 
   @override
   Widget build(BuildContext context) {
-    // print(widget.goalData?.targetItem.chainId);
+    // print(GoalData.fromJson({}).toJson());
     return Column(
       children: [
         const SizedBox(height: 10),
@@ -115,7 +115,6 @@ class _CentralGoalCardState extends State<CentralGoalCard> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         InfoButton(onPressed:  showExplainerDialog),
-
                       ],
                     ),
                     Spacer(),
@@ -133,137 +132,149 @@ class _CentralGoalCardState extends State<CentralGoalCard> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(32),
             ),
-            child: Row(
-              children: [
-                // Image Placeholder
-                Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadiusGeometry.circular(15),
-                    // side: BorderSide(color: cCreme,width: 2)
-                  ),
-                  color:cCreme,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB( 8,16,8,8),
-                    child: TargetItemView(
-                      targetItem: targetItem,
-                      width: context.screenSize.width*(context.screenSize.width>kDesktopBreak?0.14:0.3),
-                      height: context.screenSize.height*0.2,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 24),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          _buildBadge("CURRENT GOAL"),
-                          Spacer(),InfoButton(onPressed:  showExplainerDialog),
-                        ],
-                      ),
-                      Builder(
-                          builder: (context) {
-                            var indexWhere = chainsForCalc.indexWhere((element) => element['id']==targetItem?.chainId,);
-                            if(!indexWhere.isNegative&&chainsForCalc[indexWhere]['masterpiece']!=null&&chainsForCalc[indexWhere]['stages']==targetItem?.stage) {
-                              return Text("# Masterpiece ${chainsForCalc[indexWhere]['masterpiece']}", style:const TextStyle(color: Colors.black, fontSize: 10));
-                            }
-                            return SizedBox();
-                          }
-                      ),
-                      const SizedBox(height: 10),
-                      Text("${targetItem?.count} Stage ${targetItem?.stage} Item${targetItem?.count==1?'':'s'}", style: TextStyle(fontSize:context.isDesktop?30:20,color: Colors.black87)),
-                      const SizedBox(height: 10),
-                      if(targetItem?.chainId!=null)
-                      Text(targetItem?.isWildlife==true?'Of Wildlife':"Of ${chainsForCalc.firstWhere((element) => element['id']==targetItem?.chainId,)['name']} Chain", style:const TextStyle(color: Colors.black, fontSize: 10)),
-                      const SizedBox(height: 15),
-                      Padding(
-                        padding: const EdgeInsets.only(right: 15),
-                        child: LinearProgressIndicator(
-                          value: (widget.goalData?.progress??0)/100,
-                          color:cCard,
-                          backgroundColor: Colors.black12,
-                          borderRadius: BorderRadiusGeometry.circular(15),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        child: Text("Progress: ${widget.goalData?.progress.clamp(0, 100).toStringAsFixed(widget.goalData?.progress==0?0:2)} %", style: const TextStyle(fontSize: 18, color: Colors.black,)),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 25),
-                        child: Row(
-                          children: [
-                            Text("Merge Preference: ${widget.goalData?.targetItem.merge5==true?"Merge5":"Optimum(5&3)"}", style: const TextStyle(fontSize: 18, color: Colors.black,)),
-                          SizedBox(width: 8,),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Text("Potions: ${widget.goalData?.potions}", style: const TextStyle(fontSize: 18, color: Colors.black,)),
-                            ),],
-                        ),
-                      ),
-                      // const SizedBox(height: 30),
-                      Wrap(
-                        runSpacing: 10,
-                        spacing: 10,
-                        // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          if(widget.goalData!.progress<100)
-                            Tooltip(
-                              message: 'Tap to Update Inventory of Goal',
-                              child: TextButton.icon(
+            child: LayoutBuilder(
+              builder: (context,c) {
+                var wrapButtons = Wrap(
+                                runSpacing: 10,
+                                spacing: 10,
+                                // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  if(widget.goalData!.progress<100)
+                                    Tooltip(
+                                      message: 'Tap to Update Inventory of Goal',
+                                      child: TextButton.icon(
 
-                                style: TextButton.styleFrom(backgroundColor: cBackground,padding: EdgeInsets.symmetric(vertical: 20,horizontal: 15)),
-                                label: Text("Update Inventory",style: TextStyle(color: Colors.white),),
-                                icon:  Icon(Icons.inventory_2_outlined,color: Colors.white,),
-                                onPressed: () {
-                                  showAdaptiveDialog(
-                                    barrierDismissible: true,
-                                    context: context,
-                                    builder: (context) => InventoryPopup(
-                                      chainID: targetItem?.chainId,
-                                      inventory: widget.goalData!.inventory,
-                                      isWildlife: targetItem?.isWildlife??false,
-                                      targetStage: targetItem?.stage??0,
-                                      onUpdate: (p0) {
-                                      final result=widget.onUpdate(p0);
-                                        Navigator.of(context).pop();
-                                        // print(result);
-                                        if(result==true) showCompletionDialog(context);
-                                      },
+                                        style: TextButton.styleFrom(backgroundColor: cBackground,padding: EdgeInsets.symmetric(vertical: 20,horizontal: 15)),
+                                        label: Text("Update Inventory",style: TextStyle(color: Colors.white),),
+                                        icon:  Icon(Icons.inventory_2_outlined,color: Colors.white,),
+                                        onPressed: () {
+                                          showAdaptiveDialog(
+                                            barrierDismissible: true,
+                                            context: context,
+                                            builder: (context) => InventoryPopup(
+                                              chainID: targetItem?.chainId,
+                                              inventory: widget.goalData?.inventory??[],
+                                              isWildlife: targetItem?.isWildlife??false,
+                                              targetStage: targetItem?.stage??0,
+                                              onUpdate: (p0) {
+                                              final result=widget.onUpdate(p0);
+                                                Navigator.of(context).pop();
+                                                // print(result);
+                                                if(result==true) showCompletionDialog(context);
+                                              },
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     ),
-                                  );
-                                },
+                                  Tooltip(
+                                    message: 'Tap to Reset Goal',
+                                    child: TextButton.icon(
+                                      style: TextButton.styleFrom(backgroundColor: cBackground,padding: EdgeInsets.symmetric(vertical: 20,horizontal: 15)),
+                                      label: Text("Reset",style: TextStyle(color: Colors.white),),
+                                      icon:  Icon(Icons.replay,color: Colors.white,),
+                                      onPressed: widget.onReset,
+                                    ),
+                                  ),
+                                  Tooltip(
+                                    message: 'Tap to Delete Goal',
+                                    child: TextButton.icon(
+                                      style: TextButton.styleFrom(backgroundColor: cRed,padding: EdgeInsets.symmetric(vertical: 20,horizontal: 15)),
+                                      label: Text("Delete",style: TextStyle(color: Colors.white),),
+                                      icon:  Icon(Icons.delete_outline,color: Colors.white,),
+                                      onPressed:widget.onDelete ,
+                                    ),
+                                  ),
+                                ],
+                              );
+                return Column(
+                  children: [
+                    Row(
+                      children: [
+                        // Image Placeholder
+                        Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(15),
+                            // side: BorderSide(color: cCreme,width: 2)
+                          ),
+                          color:cCreme,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB( 8,16,8,8),
+                            child: Column(
+                              children: [
+                                TargetItemView(
+                                  targetItem: targetItem,
+                                  width: context.screenSize.width*(context.screenSize.width>kDesktopBreak?0.14:0.3),
+                                  height: context.screenSize.height*0.2,
+                                ),
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  height: 5,width:context.screenSize.width*(context.screenSize.width>kDesktopBreak?0.14:0.3) ,
+                                  // margin: const EdgeInsets.only(right: 15),
+                                  child: LinearProgressIndicator(
+                                    value: (widget.goalData?.progress??0)/100,
+                                    color:cCard,
+                                    backgroundColor: Colors.black12,
+                                    borderRadius: BorderRadiusGeometry.circular(15),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 24),
+                        Expanded(
+                          child: Column(
+                           mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  _buildBadge("CURRENT GOAL"),
+                                  Spacer(),InfoButton(onPressed:  showExplainerDialog),
+                                ],
                               ),
-                            ),
-                          Tooltip(
-                            message: 'Tap to Reset Goal',
-                            child: TextButton.icon(
-                              style: TextButton.styleFrom(backgroundColor: cBackground,padding: EdgeInsets.symmetric(vertical: 20,horizontal: 15)),
-                              label: Text("Reset",style: TextStyle(color: Colors.white),),
-                              icon:  Icon(Icons.replay,color: Colors.white,),
-                              onPressed: widget.onReset,
-                            ),
+                              Builder(
+                                  builder: (context) {
+                                    var indexWhere = chainsForCalc.indexWhere((element) => element['id']==targetItem?.chainId,);
+                                    if(!indexWhere.isNegative&&chainsForCalc[indexWhere]['masterpiece']!=null&&chainsForCalc[indexWhere]['stages']==targetItem?.stage) {
+                                      return Text("# Masterpiece ${chainsForCalc[indexWhere]['masterpiece']}", style:const TextStyle(color: Colors.black, fontSize: 10));
+                                    }
+                                    return SizedBox();
+                                  }
+                              ),
+                              const SizedBox(height: 10),
+                              if(targetItem?.chainId!=null)
+                                Text(targetItem?.isWildlife==true?'Of Wildlife':"Of ${chainsForCalc.firstWhere((element) => element['id']==targetItem?.chainId,)['name']} Chain", style:const TextStyle(color: Colors.black, fontSize: 10)),
+                              Text("${targetItem?.count} Stage ${targetItem?.stage} Item${targetItem?.count==1?'':'s'}", style: TextStyle(fontSize:context.isDesktop?30:20,color: Colors.black87)),
+                              // const SizedBox(height: 5),
+
+                              const SizedBox(height: 40),
+
+                              Wrap(
+                                spacing: 10,
+                                children: [
+                                  Text("~ Progress: ${widget.goalData?.progress.clamp(0, 100).toStringAsFixed(widget.goalData?.progress==0?0:2)} %", style: const TextStyle(fontSize: 15, color: Colors.black,)),
+                                  Text("~ Merge Preference: ${widget.goalData?.targetItem.merge5==true?"Merge5":"Optimum(5&3)"}", style: const TextStyle(fontSize: 15, color: Colors.black,)),
+                                  Text("~ Potions: ${widget.goalData?.potions}", style: const TextStyle(fontSize: 15, color: Colors.black,)),],
+                              ),
+                              const SizedBox(height: 30),
+                              if(c.maxWidth>kDesktopBreak) wrapButtons,
+
+                            ],
                           ),
-                          Tooltip(
-                            message: 'Tap to Delete Goal',
-                            child: TextButton.icon(
-                              style: TextButton.styleFrom(backgroundColor: cRed,padding: EdgeInsets.symmetric(vertical: 20,horizontal: 15)),
-                              label: Text("Delete",style: TextStyle(color: Colors.white),),
-                              icon:  Icon(Icons.delete_outline,color: Colors.white,),
-                              onPressed:widget.onDelete ,
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                )
-              ],
+                        )
+                      ],
+                    ),
+                    if(c.maxWidth<=kDesktopBreak) SizedBox(height: 15,),
+                    if(c.maxWidth<=kDesktopBreak) wrapButtons,
+
+                  ],
+                );
+              }
             ),
           ),
+
       ],
     );
   }
@@ -311,7 +322,7 @@ class GoalLevelCard extends StatelessWidget {
       children: [
         Spacer(),
         if(chainId!=null)
-          StageItemImage(heightValue: context.screenSize.height*0.15, assetName: isWildlife?'wildlife/$chainId$level':'Stage_${level}_-_${title.replaceAll(' ', '_')}'),
+          StageItemImage(heightValue: context.screenSize.height*0.15, assetName: isWildlife?'wildlife/$chainId$level':'items/Stage_${level}_-_${title.replaceAll(' ', '_')}'),
         SizedBox(width: 15,),
         _stat(isWildlife?'':'Stage $level', title),
         Spacer(
@@ -332,7 +343,7 @@ class GoalLevelCard extends StatelessWidget {
                   width:kMinInteractiveDimension,
                   decoration: BoxDecoration(
                     borderRadius: kBorderRadius15,
-                    image:DecorationImage(image: AssetImage('assets/Stage_4_-_Potent_Concoction.webp'),fit: BoxFit.cover),
+                    image:DecorationImage(image: AssetImage('assets/items/Stage_4_-_Potent_Concoction.webp'),fit: BoxFit.cover),
                   ),
                 ),
                 Container(
@@ -378,7 +389,7 @@ class GoalLevelCard extends StatelessWidget {
                 width: context.screenSize.height*0.15,
                 decoration: BoxDecoration(
                   borderRadius: kBorderRadius15,
-                  image: chainId!=null?DecorationImage(image: AssetImage('assets/Stage_${level}_-_${title.replaceAll(' ', '_')}.webp'),):null,
+                  image: chainId!=null?DecorationImage(image: AssetImage('assets/items/Stage_${level}_-_${title.replaceAll(' ', '_')}.webp'),):null,
                 ),
               ),
             if(inventory.potions>0)
@@ -397,7 +408,7 @@ class GoalLevelCard extends StatelessWidget {
                         width:kMinInteractiveDimension,
                         decoration: BoxDecoration(
                           borderRadius: kBorderRadius15,
-                          image:DecorationImage(image: AssetImage('assets/Stage_4_-_Potent_Concoction.webp'),fit: BoxFit.cover),
+                          image:DecorationImage(image: AssetImage('assets/items/Stage_4_-_Potent_Concoction.webp'),fit: BoxFit.cover),
                         ),
                       ),
                       Container(
@@ -508,10 +519,11 @@ class _GoalScreenViewState extends State<GoalScreenView> {
 
   @override
   void initState() {
-
-    HiveProvider.goals.toMap().values.map((value) {
-      goals.add(GoalData.fromJson(value));
-    },).toList();
+    for (var x in HiveProvider.goals.toMap().values){
+      if(x['uid']!=null) {
+        goals.add(GoalData.fromJson(x));
+      }
+    }
     if(goals.isNotEmpty) activeGoal=goals.first;
     super.initState();
   }
@@ -564,6 +576,7 @@ class _GoalScreenViewState extends State<GoalScreenView> {
               child: CentralGoalCard(
                 onUpdate: (Map<int,int>p0) {
                   // print(p0);
+                  if(activeGoal==null) return false;
                   TargetItem target=activeGoal!.targetItem;
                   bool showConfetti=false;
                   for (var element in p0.entries) {
@@ -600,7 +613,7 @@ class _GoalScreenViewState extends State<GoalScreenView> {
 
 
 
-                  HiveProvider.goals.put(activeGoal!.uid,activeGoal!.toJson());
+                  HiveProvider().putGoal(activeGoal!);
 
                   int update=goals.indexWhere((element) => element.uid==activeGoal?.uid,);
                   if(update.isNegative) return false;
@@ -611,11 +624,12 @@ class _GoalScreenViewState extends State<GoalScreenView> {
                   // if(showConfetti) showCompletionDialog(context);
                 },
                 onReset: () {
+                  if(activeGoal==null) return;
                   GoalData goal=activeGoal!;
                   for (var element in goal.inventory) {
                     element.have=0;
                   }
-                  HiveProvider.goals.put(goal.uid,goal.toJson());
+                  HiveProvider().putGoal(goal);
                   int update=goals.indexWhere((element) => element.uid==activeGoal?.uid,);
                   if(update.isNegative) return;
                   setState(() {

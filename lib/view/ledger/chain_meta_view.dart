@@ -217,7 +217,7 @@ class ChainDetailView extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: StageItemImage(
-            assetName: 'Stage_${chainData.items.last.stage}_-_${chainData.items.last.name.replaceAll(' ', '_')}',
+            assetName: 'items/Stage_${chainData.items.last.stage}_-_${chainData.items.last.name.replaceAll(' ', '_')}',
            heightValue: context.screenSize.height*0.2, ),
           ),
           const SizedBox(width: 24),
@@ -259,7 +259,7 @@ class ChainDetailView extends StatelessWidget {
         const SizedBox(width: 10),
         Wrap(
           children: List.generate(value.length, (index) => StageItemImage(
-              assetName: 'Stage_${value.elementAt(index).stage}_-_${value.elementAt(index).name.replaceAll(' ', '_')}',
+              assetName: 'items/Stage_${value.elementAt(index).stage}_-_${value.elementAt(index).name.replaceAll(' ', '_')}',
           heightValue: kMinInteractiveDimension,),
           ),
         )
@@ -278,7 +278,7 @@ class ChainDetailView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          StageItemImage(heightValue: kMinInteractiveDimension*2.5, assetName:'Stage_${data.stage}_-_${data.name.replaceAll(' ', '_')}'),
+          StageItemImage(heightValue: kMinInteractiveDimension*2.5, assetName:'items/Stage_${data.stage}_-_${data.name.replaceAll(' ', '_')}'),
           const SizedBox(height: 8),
           Text(data.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14,),maxLines: 2,textAlign: TextAlign.center,),
           Text("Stage ${data.stage}", style: const TextStyle( fontSize: 14)),

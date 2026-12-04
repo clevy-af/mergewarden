@@ -2,6 +2,7 @@ import 'dart:js_interop';
 import 'dart:math';
 import 'dart:typed_data';
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:hive_flutter/adapters.dart';
@@ -13,6 +14,7 @@ import 'package:mergewarden/utils/hive_provider.dart';
 import 'package:mergewarden/utils/mg_models.dart';
 import 'package:mergewarden/view/components/info_button.dart';
 import 'package:mergewarden/view/components/stat_card.dart';
+import 'package:mergewarden/view/confetti.dart';
 import 'package:mergewarden/view/home.dart';
 import 'package:mergewarden/view/ledger/chain_meta_view.dart';
 import 'dart:ui' as ui;
@@ -26,12 +28,19 @@ class ChroniclesPage extends StatefulWidget {
 }
 
 class _ChroniclesPageState extends State {
-
+  final  ConfettiController controllerTopCenter= ConfettiController(duration: const Duration(seconds: 1));
 // RepaintBoundary key for capturing checklist image
   final GlobalKey _repaintKey = GlobalKey(debugLabel: 'discovery_page');
   bool _isExporting = false;
   bool _isInfoOn = false;
   bool _isEggOn = false;
+
+  @override
+  initState(){
+    super.initState();
+
+  }
+
 
 
   Future<void> _exportAsImage() async {
@@ -238,22 +247,26 @@ class _ChroniclesPageState extends State {
               // });},
               //   icon: Icon(_isInfoOn?Icons.egg_rounded:Icons.egg_outlined, color: _isEggOn?cRed:Colors.black87, size: 22),
               // ),
+
             ],
           ),
         if(!_isExporting)
-            Row(
-            children: [
-            // Export as Image Action Button
-              IconButton(
-            icon: const Icon(Icons.camera_alt_outlined, color: Colors.black),
-            tooltip: "Export Page as Image",
-            onPressed: _isExporting ? null : _exportAsImage,
-            ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical:5),
-                child: InfoButton(onPressed:  _showHelpDialog,color: Colors.black,),
+            Padding(
+              padding: const EdgeInsets.only(right: 15),
+              child: Row(
+              children: [
+              // Export as Image Action Button
+                IconButton(
+              icon: const Icon(Icons.camera_alt_outlined, color: Colors.black),
+              tooltip: "Export Page as Image",
+              onPressed: _isExporting ? null : _exportAsImage,
               ),
-            ]
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical:5),
+                  child: InfoButton(onPressed:  _showHelpDialog,color: Colors.black,),
+                ),
+              ]
+              ),
             ),
 
         ],
@@ -287,13 +300,18 @@ class _ChroniclesPageState extends State {
                 imageFilter: ui.ImageFilter.blur(sigmaX: 1.0, sigmaY: 1.0),child: TextLogo())
         ),
         ValueListenableBuilder(
-          valueListenable: HiveProvider.appBox.listenable( keys: ['discoveredMasterpieces']),
+          valueListenable: HiveProvider.appBox.listenable( keys: ['discoveredMasterpieces'])..addListener(() {
+            if(HiveProvider.appBox.toMap()['discoveredMasterpieces'].length==_masterpieces.length){
+              controllerTopCenter.play();
+            }
+          },),
           builder: (context,box,_) {
             final double spacing = 8;
             final double cardWidth = context.screenSize.width>kDesktopBreak?120:100 -(context.isDesktop?0:10);
             List<String> completed=(box.toMap()['discoveredMasterpieces']as List?)?.map((e) => e.toString(),).toList()??[];
 
             double progress = completed.length/_masterpieces.length;
+           
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -401,6 +419,26 @@ class _ChroniclesPageState extends State {
 
           }
         ),
+        ConfettiWidget(
+          confettiController: controllerTopCenter,
+          blastDirectionality: BlastDirectionality.explosive,
+          blastDirection: pi*2,
+          shouldLoop: false, // only play once
+          colors: const [
+            Colors.green,
+            Colors.blue,
+            Colors.pink,
+            Colors.orange,
+            Colors.purple
+          ], // manually specify colors
+          createParticlePath: drawStar, // custom particle shape
+          gravity: 0.2, // how fast it falls (0.0 to 1.0)
+          emissionFrequency: 0.1, // how often new particles are made
+          numberOfParticles: 20, // number per emission
+          maxBlastForce: 90, // how far they spread
+          minBlastForce: 5,
+        ),
+
       ],
     );
 
@@ -455,7 +493,7 @@ class _ChroniclesPageState extends State {
                   // Item Image Container
                   Center(
                     child: StageItemImage(
-                      assetName: 'Stage_${item.stage}_-_${item.name.replaceAll(' ', '_')}',
+                      assetName: 'items/Stage_${item.stage}_-_${item.name.replaceAll(' ', '_')}',
                       heightValue:cardWidth-45,
                     ).image(),
                   ),
@@ -555,10 +593,10 @@ class _ChroniclesPageState extends State {
       builder: (context) => AlertDialog(
         backgroundColor: cCard,
         title: const Text("Warden Chronicles", style: TextStyle(color: Colors.black)),
-        content: const Text(
-          "Merge Gardens features 23 unique Masterpieces at the end of key merge chains.\n\n"
+        content:  Text(
+          "Merge Gardens features ${_masterpieces.length} unique Masterpieces at the end of key merge chains.\n\n"
               "Tap any card to toggle its status and track your progress! You can share this with friends or the web; click on the camera icon!",
-          style: TextStyle(color: Colors.white54),
+          style: TextStyle(color: Colors.white),
         ),
         actions: [
           TextButton(

@@ -32,6 +32,7 @@ class _ExplainerContent extends StatelessWidget {
           _buildSectionHeader('3. Chain Cards'),
           _buildBulletPoint('Visual Asset: ', 'A square showing the  first and last element for reference.'),
           _buildBulletPoint('Chain Name: ', 'Bold text identifying the chain (e.g., Amber Wishing Stars).'),
+          _buildBulletPoint('Chain Use: ', 'Brief description of what this chain offers.'),
           _buildBulletPoint('Masterpiece Tag: ', 'Small sub-text for showing if the chain is a masterpiece,eg. #MASTERPIECE 12.'),
           _buildBulletPoint('Save Button: ', 'A bookmark icon at the bottom-right of each card; to save the chain for easy access.'),
         ],
@@ -184,7 +185,7 @@ class _LedgerGridViewState extends State<LedgerGridView> {
           children: [
             SizedBox(
               // margin: EdgeInsets.only(top: 3),
-              height: 180, // Define your card height
+              height: chain.proChoice!=null?100:160, // Define your card height
               width: double.infinity,
               child: Stack(
                 clipBehavior: Clip.hardEdge,
@@ -198,7 +199,7 @@ class _LedgerGridViewState extends State<LedgerGridView> {
                         child: RotatedBox(
                           quarterTurns: 2, // Flips the image back right-side up
                           child: StageItemImage(
-                            assetName: 'Stage_${lastItem.stage}_-_${lastItem.name.replaceAll(' ', '_')}',
+                            assetName: 'items/Stage_${lastItem.stage}_-_${lastItem.name.replaceAll(' ', '_')}',
                           ),
                         ),
                       ),
@@ -210,7 +211,7 @@ class _LedgerGridViewState extends State<LedgerGridView> {
                     child: ClipPath(
                       clipper: GappedDiagonalClipper(gap: 4.0, isTopRight: false),
                       child: StageItemImage(
-                        assetName: 'Stage_${firstItem.stage}_-_${firstItem.name.replaceAll(' ', '_')}',
+                        assetName: 'items/Stage_${firstItem.stage}_-_${firstItem.name.replaceAll(' ', '_')}',
                       ),
                     ),
                   ),
@@ -218,7 +219,7 @@ class _LedgerGridViewState extends State<LedgerGridView> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 5, 16, 5),
+              padding: EdgeInsets.all(8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -229,9 +230,11 @@ class _LedgerGridViewState extends State<LedgerGridView> {
                   )
                   ),
                   const SizedBox(height: 3),
-                  // if(lastItem.descriptors.isNotEmpty)
-                  //   DescriptorLabel(descriptor: lastItem.descriptors.first),
-                  // const SizedBox(height: 3),
+                  if(chain.proChoice!=null)
+                    Text("${chain.proChoice}",
+                        style: hintStyle
+                    ),
+                  const SizedBox(height: 3),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -303,6 +306,10 @@ class _LedgerGridViewState extends State<LedgerGridView> {
                   textAlign: TextAlign.center,
                 ),
               ),
+              // TextButton(
+              //     onPressed: ()=>showAdaptiveDialog(context: context,builder: (context) => ProgressiveMissingInspector(title: 'Knowledge Base', node: mergeChains.map((e) => e.toJson(),).toList().asMap()),),
+              //     child: Text('Check Missing Data',style: TextStyle(color: cCreme),)
+              // ),
               Padding(
                 padding: const EdgeInsets.only(top:8,right: 8.0),
                 child: InfoButton(onPressed: () => showExplainerDialog(context)),
@@ -310,14 +317,20 @@ class _LedgerGridViewState extends State<LedgerGridView> {
             ],
           ),
           _buildFilterStrip(),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Wrap(
-                children: List.generate ( filteredList.length,(index) => _buildChainCard(filteredList[index]),
-              ),
-              ),
-            ),
+          Expanded(child: GridView.builder(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 220,mainAxisExtent: 260),
+              itemBuilder: (context, index) => _buildChainCard(filteredList[index]),
+            itemCount: filteredList.length,
+          )
           ),
+          // Expanded(
+          //   child: SingleChildScrollView(
+          //     child: Wrap(
+          //       children: List.generate ( filteredList.length,(index) => _buildChainCard(filteredList[index]),
+          //     ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

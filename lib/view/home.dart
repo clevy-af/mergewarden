@@ -253,17 +253,12 @@ class NavigationLine extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           TextButton(
-              onPressed: () => showAdaptiveDialog(context: context,
-                barrierDismissible: true,
-                builder: (context) => Center(
-                        child: BugReportForm()
-                ),
-              ),
+            onPressed:() =>  showReportBugDialog(context),
               child: Text('Report Bug',style: TextStyle(color: cCreme),)
           ),
           TextButton(
-              onPressed: ()=>DiscordInviteButton().showDiscordPopup(context),
-              child: Text('Discord Server',style: TextStyle(color: cCreme),)
+              onPressed: ()=>showContributeOutpostDialog(context),
+              child: Text('Contribute Data',style: TextStyle(color: cCreme),)
           ),
           ValueListenableBuilder(
             valueListenable: HiveProvider.session.listenable(keys: ['app_update']),

@@ -14,6 +14,7 @@ import 'package:mergewarden/utils/hive_provider.dart';
 import 'package:mergewarden/utils/strings.dart';
 import 'package:mergewarden/view/components/info_button.dart';
 import 'package:mergewarden/view/home.dart';
+import 'package:mergewarden/view/inventory_form.dart';
 
 class CalculateMe{
   final String chain;
@@ -39,6 +40,7 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
   TextEditingController countController=TextEditingController();
   TextEditingController stageController=TextEditingController();
   TextEditingController potionController=TextEditingController();
+  Map<int, int> tempInventory={};
 
   @override
   void initState() {
@@ -112,6 +114,26 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                       }
                   ),
                 ),
+                // Padding(
+                //   padding: const EdgeInsets.all(8.0),
+                //   child:ValueListenableBuilder(
+                //       valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
+                //       builder: (context,data,_) {
+                //         return ActionChip(
+                //           tooltip: 'Capacity Calculator',
+                //           label: Text('Capacity'),
+                //           side: data.get('type')=='capacity'?BorderSide(color: cCard,width: 2):null,
+                //           onPressed: () async {
+                //             await  HiveProvider.appBox.put('type', 'capacity');
+                //             HiveProvider.session.delete(sBreakdownKey);
+                //             stageController.clear();
+                //             countController.clear();
+                //             chainController.clear();
+                //             },
+                //         );
+                //       }
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -123,334 +145,369 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
           padding: EdgeInsets.symmetric(horizontal:context.isDesktop?MediaQuery.of(context).size.width*0.15:18),
           child: CardBox(
 
-            child: targetItem==null?Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: targetItem==null?ValueListenableBuilder(
+                valueListenable: HiveProvider.appBox.listenable(keys: ['type','chain']),
+                builder: (context,data,_) {
+                var currentType = data.get('type');
+                bool isCapacity=currentType=='capacity';
+                return Column(
                   children: [
-                    SizedBox(),
-                    Semantics(
-                      label: 'Merge Gardens Calculator Header',
-                      child: Text('Merge Calculator',
-                        style:  TextStyle(fontSize:context.isDesktop?30:20,
-                            fontWeight: FontWeight.bold),),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(),
+                        Semantics(
+                          label: 'Merge Gardens Calculator Header',
+                          child: Text('${isCapacity?'Capacity':'Merge'} Calculator',
+                            style:  TextStyle(fontSize:context.isDesktop?30:20,
+                                fontWeight: FontWeight.bold),),
+                        ),
+
+                        InfoButton(
+                          onPressed:showExplainerDialog,
+                        ),
+                      ],
                     ),
+                    Builder(
+                        builder: (context) {
+                          bool isWildlife=currentType=='wildlife';
 
-                    InfoButton(
-                      onPressed:showExplainerDialog,
-                    ),
-                  ],
-                ),
-                ValueListenableBuilder(
-                    valueListenable: HiveProvider.appBox.listenable(keys: ['type','chain']),
-                    builder: (context,data,_) {
-                      bool isWildlife=data.get('type')=='wildlife';
+                          if(isWildlife){
+                            // chainController = TextEditingController()..text='Wildlife';
+                            // data.put('chain',chainController.text);
 
-                      if(isWildlife){
-                        // chainController = TextEditingController()..text='Wildlife';
-                        // data.put('chain',chainController.text);
+                          }
+                          else {
+                            chainController.clear();
+                          }
+                          return AsteriskWidget(
+                            showAsterisk: isCapacity,
+                            child: Container(
+                              margin: const EdgeInsets.all(8.0),
 
-                      }
-                      else {
-                        chainController.clear();
-                      }
-                      return Container(
-                        margin: const EdgeInsets.all(8.0),
+                              key: ValueKey(currentType),
+                              child: Semantics(
+                                label: 'Merge Gardens Calculation Chain Autocomplete',
+                                child: Autocomplete<String>(
+                                  optionsBuilder: (TextEditingValue textEditingValue) {
+                                    if (textEditingValue.text.isEmpty) {
+                                      return const Iterable<String>.empty();
+                                    }
+                                    if(isWildlife) {
+                                      return wildlifeList.where((String option) {
+                                      return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                    });
+                                    }
+                                    else if(isCapacity){
+                                      return chainsForCapacity.map((e) => e['name'].toString(),).where((String option) {
+                                        return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                      });
+                                    }
+                                      return chainsForCalc.map((e) => e['name'].toString(),).where((String option) {
+                                      return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                    });
+                                  },
+                                  optionsViewBuilder: (context, onSelected, options) {
+                                    return Material(
+                                      color: cLightBackground,
+                                      surfaceTintColor: cCreme,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemExtent: 50,
+                                        itemCount: options.length,
+                                        itemBuilder: (context, index) {
+                                          final option = options.elementAt(index);
+                                          return ListTile(
+                                            title: Text(option),
+                                            onTap: () => onSelected(option),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                  // displayStringForOption: (option) => option,
+                                  onSelected: (String selection) {
+                                    if(HiveProvider.appBox.get('type')=='wildlife')
+                                      {
+                                        HiveProvider.appBox.put('chain', selection.replaceAll(' ', ''));
+                                        return;
+                                      }
+                                  var chainId = chainsForCalc.firstWhere((element) => element['name']== selection)['id'];
+                                    // print('You selected: $selection and $chainId');
+                                  HiveProvider.appBox.put('chain', chainId);
 
-                        key: ValueKey(data.get('type')),
-                        child: Semantics(
-                          label: 'Merge Gardens Calculation Chain Autocomplete',
-                          child: Autocomplete<String>(
-                            optionsBuilder: (TextEditingValue textEditingValue) {
-                              if (textEditingValue.text.isEmpty) {
-                                return const Iterable<String>.empty();
-                              }
-                              if(isWildlife) {
-                                return wildlifeList.where((String option) {
-                                return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
-                              });
-                              }
-                                return chainsForCalc.map((e) => e['name'].toString(),).where((String option) {
-                                return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
-                              });
-                            },
-                            optionsViewBuilder: (context, onSelected, options) {
-                              return Material(
-                                color: cLightBackground,
-                                surfaceTintColor: cCreme,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  itemExtent: 50,
-                                  itemCount: options.length,
-                                  itemBuilder: (context, index) {
-                                    final option = options.elementAt(index);
-                                    return ListTile(
-                                      title: Text(option),
-                                      onTap: () => onSelected(option),
+                                  // if(isCapacity){
+                                   setState(() {
+
+                                   tempInventory= {};
+                                   });
+
+                                  // }
+
+                                  },
+                                  fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+                                    // chainController=controller;
+                                    return TextField(
+                                      controller: controller,
+                                      focusNode: focusNode,
+                                      decoration:  InputDecoration(
+                                        labelText: '${isWildlife?'Wildlife':'Chain'} Name',
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(15.0),
+                                        ),),
                                     );
                                   },
                                 ),
-                              );
-                            },
-                            // displayStringForOption: (option) => option,
-                            onSelected: (String selection) {
-                              if(HiveProvider.appBox.get('type')=='wildlife')
-                                {
-                                  HiveProvider.appBox.put('chain', selection.replaceAll(' ', ''));
-                                  return;
-                                }
-                            var chainId = chainsForCalc.firstWhere((element) => element['name']== selection)['id'];
-                              // print('You selected: $selection and $chainId');
-                            HiveProvider.appBox.put('chain', chainId);
-
-                            },
-                            fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
-                              // chainController=controller;
-                              return TextField(
-                                controller: controller,
-                                focusNode: focusNode,
-                                decoration:  InputDecoration(
-                                  labelText: '${isWildlife?'Wildlife':'Chain'} Name',
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(15.0),
-                                  ),),
-                              );
-                            },
-                          ),
-                        ),
-                      );
-                    }
-                ),
-
-                Stack(
-                  alignment: Alignment.centerLeft,
-                  children: [
-                    ValueListenableBuilder(
-                        valueListenable: HiveProvider.appBox.listenable(keys: ['chain','type']),
-                        // key: ValueKey(null),
-                        builder: (context,data,_) {
-                          bool isWildlife=data.get('type')=='wildlife';
-                          String? chainId=data.get('chain')?.toString();
-                          // print(chainId);
-                          Iterable stages=chainItems[chainId]??[];
-
-                          HiveProvider.appBox.put('chain0', stages.where((element) => element['stage']==0,).isNotEmpty);
-                          // print( HiveProvider.appBox.get('chain0',));
-                          if(chainId!=null&&stages.isNotEmpty||isWildlife) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(15.0),
-                                  border: Border.all(color: Color(0xFF000000),width: 0.6)
                               ),
-                              margin: EdgeInsets.all(8),
-                              child: DropdownButton<int>(
-                                isExpanded: true,
-                                dropdownColor: cLightBackground,
-                                focusColor: cCreme,
-                                value: int.tryParse(stageController.text),
-                                underline: SizedBox(),
-                                onChanged: ( newValue) {
-                                  setState(() { stageController.text = (newValue??0) .toString(); });
-                                },
-                                items:isWildlife?List.generate(wildlifeStages.length, (index) => DropdownMenuItem<int>(
-                                  value: wildlifeStages[index]['stage'] ,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                    child:Text( wildlifeStages[index]['name'] ),
-                                  ),
-                                )
-                                ): List.generate(stages.length, (index) => DropdownMenuItem<int>(
-                                  value: stages.elementAt(index)['stage'],
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                    child: Text('Stage ${stages.elementAt(index)['stage']}: ${stages.elementAt(index)['name']}'),
-                                  ),
-                                ),),
-                              ),
-                            );
-                          } else {
-                            return Semantics(
-                              label: 'Merge Gardens Calculation Target Stage TextField',
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: TextFormField(
-                                  keyboardType: TextInputType.number,
-                                  decoration: InputDecoration(
-                                    hintText: 'Enter stage of target item',
-                                    labelText: 'Target Stage',
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(15.0),
-                                      borderSide: BorderSide()
-                                    ),
-                                  ),
-                                  controller: stageController,
-                                ),
-                              ),
-                            );
-                          }
-                        }
-                    ),
-                    Positioned(
-                        top: 0,
-                        left: 5,
-                        child: Text('*')
-                    )
-                  ],
-                ),
-
-                Stack(
-                  alignment: Alignment.centerLeft,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Semantics(
-                        label: 'Merge Gardens Calculation Target Count TextField',
-                        child:TextFormField(
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            hintText: 'Enter number of target items',
-                            labelText: 'Target Count',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(15.0),
-                            ),
-                          ),
-                          controller: countController,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      left: 5,
-                        child: Text('*')
-                    )
-                  ],
-                ),
-                ValueListenableBuilder(
-                    valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
-                    builder: (context,data,_) {
-                      bool isWildlife=data.get('type')=='wildlife';
-                      if(isWildlife) return SizedBox();
-                    return Semantics(
-                      label: 'Merge Gardens Calculation Potion TextField',
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: TextFormField(
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            hintText: 'Enter number of potions available',
-                            labelText: 'Potion Count',
-                            border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(15.0),
-                                borderSide: BorderSide()
-                            ),
-                          ),
-                          controller: potionController,
-                        ),
-                      ),
-                    );
-                  }
-                ),
-                Container(
-                  alignment: Alignment.centerLeft,
-                    padding: EdgeInsets.symmetric(horizontal: 8),
-                    child: Text('Fields marked with * are mandatory.',style: hintStyle,)
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    children: [
-                      ValueListenableBuilder(
-                          valueListenable:  HiveProvider.appBox.listenable(keys: ['merge5Checkbox']),
-                          builder:(context,data,_) {
-                            bool merge5Only=data.get('merge5Checkbox')??false;
-                          return Semantics(
-                            value: 'Checkbox for Merge 5 Only calculation',
-                            child: Checkbox(
-                                value: merge5Only,
-                                activeColor: cCard,
-                                onChanged:(value) => HiveProvider.appBox.put('merge5Checkbox',value),
                             ),
                           );
                         }
-                      ),
-                      Text('Merge 5 Only')
-                    ],
-                  ),
-                ),
+                    ),
+                    if(!isCapacity)
+                    AsteriskWidget(
+                      child: ValueListenableBuilder(
+                          valueListenable: HiveProvider.appBox.listenable(keys: ['chain','type']),
+                          // key: ValueKey(null),
+                          builder: (context,data,_) {
+                            bool isWildlife=currentType=='wildlife';
+                            String? chainId=data.get('chain')?.toString();
+                            // print(chainId);
+                            Iterable stages=chainItems[chainId]??[];
 
-                ValueListenableBuilder(
-                    valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
-                    builder: (context,data,_) {
-                      bool isWildlife=data.get('type')=='wildlife';
-                      if(!isWildlife) return SizedBox();
-                    return Container(
-                        alignment: Alignment.centerLeft,
+                            HiveProvider.appBox.put('chain0', stages.where((element) => element['stage']==0,).isNotEmpty);
+                            // print( HiveProvider.appBox.get('chain0',));
+                            if(chainId!=null&&stages.isNotEmpty||isWildlife) {
+                              return Container(
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(15.0),
+                                    border: Border.all(color: Color(0xFF000000),width: 0.6)
+                                ),
+                                margin: EdgeInsets.all(8),
+                                child: DropdownButton<int>(
+                                  isExpanded: true,
+                                  dropdownColor: cLightBackground,
+                                  focusColor: cCreme,
+                                  value: int.tryParse(stageController.text),
+                                  underline: SizedBox(),
+                                  onChanged: ( newValue) {
+                                    setState(() { stageController.text = (newValue??0) .toString(); });
+                                  },
+                                  items:isWildlife?List.generate(wildlifeStages.length, (index) => DropdownMenuItem<int>(
+                                    value: wildlifeStages[index]['stage'] ,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                      child:Text( wildlifeStages[index]['name'] ),
+                                    ),
+                                  )
+                                  ): List.generate(stages.length, (index) => DropdownMenuItem<int>(
+                                    value: stages.elementAt(index)['stage'],
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                      child: Text('Stage ${stages.elementAt(index)['stage']}: ${stages.elementAt(index)['name']}'),
+                                    ),
+                                  ),),
+                                ),
+                              );
+                            } else {
+                              return Semantics(
+                                label: 'Merge Gardens Calculation Target Stage TextField',
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: TextFormField(
+                                    keyboardType: TextInputType.number,
+                                    decoration: InputDecoration(
+                                      hintText: 'Enter stage of target item',
+                                      labelText: 'Target Stage',
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(15.0),
+                                        borderSide: BorderSide()
+                                      ),
+                                    ),
+                                    controller: stageController,
+                                  ),
+                                ),
+                              );
+                            }
+                          }
+                      ),
+                    )
+                    else InventoryBuilder(
+                        key: ObjectKey(tempInventory),
+                        stageController: stageController,
+                        chainId: data.get('chain'),
+                        onChanged: (index, newVal) {
+                          setState(() => tempInventory[index] = newVal);
+                        },
+                        inventory:tempInventory,
+                      maxCount: data.get('chain')==null?null:Map.fromEntries(List.generate(chainsForCapacity.firstWhere((element) => element['id']==data.get('chain'),)['stages'],(index) => MapEntry(index, 0),)),
+                        isWildlife: false,
+                        addInventory: (p0) {
+                          setState(() => tempInventory[p0] = 1);
+                        },
+                    ),
+                    if(!isCapacity)
+                      AsteriskWidget(
+                        child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Semantics(
+                          label: 'Merge Gardens Calculation Target Count TextField',
+                          child:TextFormField(
+                            keyboardType: TextInputType.number,
+                            decoration: InputDecoration(
+                              hintText: 'Enter number of target items',
+                              labelText: 'Target Count',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15.0),
+                              ),
+                            ),
+                            controller: countController,
+                          ),
+                        ),
+                      ),
+                      ),
+                    if(!isCapacity)
+                    ValueListenableBuilder(
+                        valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
+                        builder: (context,data,_) {
+                          bool isWildlife=currentType=='wildlife';
+                          if(isWildlife) return SizedBox();
+                        return Semantics(
+                          label: 'Merge Gardens Calculation Potion TextField',
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: TextFormField(
+                              keyboardType: TextInputType.number,
+                              decoration: InputDecoration(
+                                hintText: 'Enter number of potions available',
+                                labelText: 'Potion Count',
+                                border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(15.0),
+                                    borderSide: BorderSide()
+                                ),
+                              ),
+                              controller: potionController,
+                            ),
+                          ),
+                        );
+                      }
+                    ),
+
+                    if(!isCapacity)
+                      Card(),
+                      Container(
+                      alignment: Alignment.centerLeft,
                         padding: EdgeInsets.symmetric(horizontal: 8),
-                        child: Text('Advised to check this for maximum benefit.',style: hintStyle,)
-                    );
-                  }
-                ),
-                const SizedBox(height: 20),
-                Semantics(
-                  label: 'Merge Gardens Calculation Button',
-                  child: TextButton(
-                      onPressed: () {
-                        String? targetName;
-                        if(stageController.text.isEmpty||countController.text.isEmpty) {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in target details mandatory.')));
-                          return;
-                        }
-                        var merge5Only = HiveProvider.appBox.get('merge5Checkbox')??false;
-
-                        int? stageCount,stageLevel;
-                        stageCount=int.tryParse(countController.text);
-                        stageLevel=int.tryParse(stageController.text);
-                        if([stageLevel,stageCount].contains(null)) {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Numeric values make sense, don\'t they?')));
-                          return;
-                        }
-                        // print('still going ahead?');
-                        bool isWildlife=HiveProvider.appBox.get('type')=='wildlife';
-                        String? chainId=HiveProvider.appBox.get('chain');
-
-                        // print(chainId);
-                        int stageNumber = int.parse(stageController.text);
-                        // print(stageNumber);
-
-                        if(chainId!=null&&!isWildlife) {
-
-                          // print(chainItems[chainId]?.first);
-                          Map? data=chainItems[chainId]?.where((element) => element['stage']==stageNumber,
-                            // orElse: () =>{'name':null,'stage':0,'url':null},
-                          ).first;
-                          // print(data);
-                          targetName=data?['name'];
-                          // print(targetName);
-                        }
-                        setState(() {
-
-                        targetItem=TargetItem(
-                          isWildlife:isWildlife ,
-                          has0: HiveProvider.appBox.get('chain0')??false,
-                            merge5: merge5Only,
-                            stageName:isWildlife?wildlifeStages.firstWhere((element) => element['stage']==stageNumber,orElse: () => {'name':'Wildlife','stage':0},)['name']:targetName??'Stage $stageNumber ${'Item'}',
-                            chainId: chainId, count: int.tryParse(countController.text)??0,
-                            stage: stageNumber
-                        );
-                      });
-                        HiveProvider().putBreakDown(isWildlife?MergeCalculator.calculateWildlife(targetItem!.stage, targetItem!.count,merge5Only):
-                        MergeCalculator.getFullBreakdown(targetItem!.stage, targetItem!.count,int.tryParse(potionController.text)??0,HiveProvider.appBox.get('chain0'),merge5Only)
-                        );
-                      },
-                      style: TextButton.styleFrom(
-                        backgroundColor: cCard,
-                        padding: EdgeInsets.symmetric(horizontal: 15,vertical: 10)
+                        child: Text('Fields marked with * are mandatory.',style: hintStyle,)
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          ValueListenableBuilder(
+                              valueListenable:  HiveProvider.appBox.listenable(keys: ['merge5Checkbox']),
+                              builder:(context,data,_) {
+                                bool merge5Only=data.get('merge5Checkbox')??false;
+                              return Semantics(
+                                value: 'Checkbox for Merge 5 Only calculation',
+                                child: Checkbox(
+                                    value: merge5Only,
+                                    activeColor: cCard,
+                                    onChanged:(value) => HiveProvider.appBox.put('merge5Checkbox',value),
+                                ),
+                              );
+                            }
+                          ),
+                          Text('Merge 5 Only')
+                        ],
                       ),
-                      child: Text("Calculate!",
-                        style: TextStyle(letterSpacing: 1.5, fontSize: 12, fontWeight: FontWeight.bold,color: Colors.white),)
-                  ),
-                ),
-              ],
+                    ),
+
+                    ValueListenableBuilder(
+                        valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
+                        builder: (context,data,_) {
+                          bool isWildlife=currentType=='wildlife';
+                          if(!isWildlife) return SizedBox();
+                        return Container(
+                            alignment: Alignment.centerLeft,
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            child: Text('Advised to check this for maximum benefit.',style: hintStyle,)
+                        );
+                      }
+                    ),
+                    const SizedBox(height: 20),
+                    Semantics(
+                      label: 'Merge Gardens Calculation Button',
+                      child: TextButton(
+                          onPressed: () {
+                            String? targetName;
+                            if(stageController.text.isEmpty||countController.text.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in target details mandatory.')));
+                              return;
+                            }
+                            var merge5Only = HiveProvider.appBox.get('merge5Checkbox')??false;
+                            
+                            if(isCapacity){
+                              if(chainController.text.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in chain mandatory.')));
+                                return;
+                              }
+                              if(tempInventory.isEmpty)  {
+                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in stage details mandatory.')));
+                                return;
+                              }
+                              
+                            }
+                            int? stageCount,stageLevel;
+                            stageCount=int.tryParse(countController.text);
+                            stageLevel=int.tryParse(stageController.text);
+                            if([stageLevel,stageCount].contains(null)) {
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Numeric values make sense, don\'t they?')));
+                              return;
+                            }
+                            // print('still going ahead?');
+                            bool isWildlife=HiveProvider.appBox.get('type')=='wildlife';
+                            String? chainId=HiveProvider.appBox.get('chain');
+
+                            // print(chainId);
+                            int stageNumber = int.parse(stageController.text);
+                            // print(stageNumber);
+
+                            if(chainId!=null&&!isWildlife) {
+
+                              // print(chainItems[chainId]?.first);
+                              Map? data=chainItems[chainId]?.where((element) => element['stage']==stageNumber,
+                                // orElse: () =>{'name':null,'stage':0,'url':null},
+                              ).first;
+                              // print(data);
+                              targetName=data?['name'];
+                              // print(targetName);
+                            }
+                            setState(() {
+
+                            targetItem=TargetItem(
+                              isWildlife:isWildlife ,
+                              has0: HiveProvider.appBox.get('chain0')??false,
+                                merge5: merge5Only,
+                                stageName:isWildlife?wildlifeStages.firstWhere((element) => element['stage']==stageNumber,orElse: () => {'name':'Wildlife','stage':0},)['name']:targetName??'Stage $stageNumber ${'Item'}',
+                                chainId: chainId, count: int.tryParse(countController.text)??0,
+                                stage: stageNumber
+                            );
+                          });
+                            HiveProvider().putBreakDown(isWildlife?MergeCalculator.calculateWildlife(targetItem!.stage, targetItem!.count,merge5Only):
+                            MergeCalculator.getFullBreakdown(targetItem!.stage, targetItem!.count,int.tryParse(potionController.text)??0,HiveProvider.appBox.get('chain0'),merge5Only)
+                            );
+                          },
+                          style: TextButton.styleFrom(
+                            backgroundColor: cCard,
+                            padding: EdgeInsets.symmetric(horizontal: 15,vertical: 10)
+                          ),
+                          child: Text("Calculate!",
+                            style: TextStyle(letterSpacing: 1.5, fontSize: 12, fontWeight: FontWeight.bold,color: Colors.white),)
+                      ),
+                    ),
+                  ],
+                );
+              }
             ):
             TargetPage(
               targetItem: targetItem,
@@ -492,7 +549,7 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('How to use Target Item Calculator'),
+          title: const Text('How to use Merge Calculator'),
           actionsPadding: EdgeInsets.only(bottom: 10,right: 10),
           content: SingleChildScrollView(
             child: Column(
@@ -561,6 +618,32 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
         );
       },
     );
+  }
+}
+
+class AsteriskWidget extends StatelessWidget {
+  const AsteriskWidget({
+    super.key,
+    required this.child, this.showAsterisk=true,
+  });
+
+  final Widget child;
+  final bool showAsterisk;
+
+  @override
+  Widget build(BuildContext context) {
+    if(!showAsterisk) return child;
+    return Stack(
+    alignment: Alignment.centerLeft,
+    children: [
+      child,
+      Positioned(
+        top: 0,
+        left: 5,
+          child: Text('*')
+      )
+    ],
+                        );
   }
 }
 
@@ -674,7 +757,7 @@ class TargetItemView extends StatelessWidget {
     var assetName = '';
     if(targetItem?.chainId!=null){
       if(targetItem?.isWildlife==false) {
-        assetName ='Stage_${targetItem?.stage}_-_${targetItem?.stageName?.replaceAll(' ', '_')}';
+        assetName ='items/Stage_${targetItem?.stage}_-_${targetItem?.stageName?.replaceAll(' ', '_')}';
       } else {
         assetName='wildlife/${targetItem?.chainId}${targetItem?.stage}';
       }
@@ -704,7 +787,7 @@ class TargetItemView extends StatelessWidget {
             child: Text(
               (targetItem?.stageName??targetItem?.chainId).toString(),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: context.isDesktop?30:20, fontWeight: FontWeight.w200, color: Color(0xFF2C3E50),),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w200, color: Color(0xFF2C3E50),),
             ),
           ),
         ],
@@ -796,7 +879,7 @@ class LevelCard extends StatelessWidget {
                 Text(showStage?'Stage $level':title,textAlign: TextAlign.center, style: showStage?const TextStyle(color: Colors.grey):stageStyle),
 
                 if(chainId!=null)
-                  StageItemImage(assetName: isWildlife?chainId!=null?'wildlife/$chainId$level':'wildlife':'Stage_${level}_-_${title.replaceAll(' ', '_')}',heightValue: kMinInteractiveDimension,),
+                  StageItemImage(assetName: isWildlife?chainId!=null?'wildlife/$chainId$level':'wildlife':'items/Stage_${level}_-_${title.replaceAll(' ', '_')}',heightValue: kMinInteractiveDimension,),
                 if(showStage)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -827,7 +910,7 @@ class LevelCard extends StatelessWidget {
                     width:kMinInteractiveDimension,
                     decoration: BoxDecoration(
                       borderRadius: kBorderRadius15,
-                      image:DecorationImage(image: AssetImage('assets/Stage_4_-_Potent_Concoction.webp'),fit: BoxFit.cover),
+                      image:DecorationImage(image: AssetImage('assets/items/Stage_4_-_Potent_Concoction.webp'),fit: BoxFit.cover),
                     ),
                   ),
                   Container(
@@ -901,7 +984,7 @@ class PotionView extends StatelessWidget {
             width:cardHeight,
             decoration: BoxDecoration(
               borderRadius: kBorderRadius15,
-              image:DecorationImage(image: AssetImage('assets/Stage_4_-_Potent_Concoction_old.webp'),),
+              image:DecorationImage(image: AssetImage('assets/items/Stage_4_-_Potent_Concoction_old.webp'),),
             ),
           ),
             Container(

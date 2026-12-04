@@ -18,9 +18,7 @@ class MergeItem {
   final int? capacity;
   final int? spawnCount;
   final int? harvestLimit;
-  final int? tapCount;
   final int? tapLimit;
-  final int? resourceValue;
   final int? upgradeValue;
   final int? globeValue;
   final int? growingTime;
@@ -38,7 +36,6 @@ class MergeItem {
   final List<ID> harvestRewards;
   final List<ID> daisyQuests;
   final bool richardTrade;
-  final bool vanishOnHarvest;
   final bool vanishAfterSpawn;
   final bool dailyChecklist;
   final TileFormat format;
@@ -49,8 +46,8 @@ class MergeItem {
     required this.richardTrade, required this.dailyChecklist, required this.sellValue,
     required this.gemPrice, required this.helpfulTips, required this.harvestRewards,
     this.mergingRewards=const[], required this.spawnedItems, required this.tapRewards,
-    this.resourceValue, this.upgradeValue,  this.capacity,
-    this.spawnCount, this.harvestLimit, this.tapCount, required this.notes, required this.vanishOnHarvest,
+     this.upgradeValue,  this.capacity,
+    this.spawnCount, this.harvestLimit,  required this.notes,
     this.tapLimit, required this.vanishAfterSpawn, required this.format, this.growingTime, this.growsInto, required this.id, this.globeValue, this.puzzleCoins,  this.goodFor,
   });
 
@@ -71,13 +68,11 @@ class MergeItem {
       "capacity": capacity,
       "spawnCount": spawnCount,
       "harvestLimit": harvestLimit,
-      "tapCount": tapCount,
       "tapLimit": tapLimit,
-      "resourceValue": resourceValue,
       "upgradeValue": upgradeValue,
       "globeValue": globeValue,
       "growingTime": growingTime,
-      "id": id,
+      "id": id.value,
       "growsInto": growsInto,
       "description": description,
       "descriptors": (descriptors.map((e) => e.index,)),
@@ -90,7 +85,6 @@ class MergeItem {
       "harvestRewards": (harvestRewards),
       "daisyQuests": (daisyQuests),
       "richardTrade": richardTrade,
-      "vanishOnHarvest": vanishOnHarvest,
       "vanishAfterSpawn": vanishAfterSpawn,
       "dailyChecklist": dailyChecklist,
       "format": format.toJson(),
@@ -106,9 +100,7 @@ class MergeItem {
       capacity: int.tryParse(json["capacity"]),
       spawnCount: int.tryParse(json["spawnCount"]),
       harvestLimit: int.tryParse(json["harvestLimit"]),
-      tapCount: int.tryParse(json["tapCount"]),
       tapLimit: int.tryParse(json["tapLimit"]),
-      resourceValue: int.tryParse(json["resourceValue"]),
       upgradeValue: int.tryParse(json["upgradeValue"]),
       globeValue: int.tryParse(json["globeValue"]),
       growingTime: int.tryParse(json["growingTime"]),
@@ -126,11 +118,13 @@ class MergeItem {
       daisyQuests: List.of(json["daisyQuests"]).map((i) =>ID(i) ).toList(),
       richardTrade: json["richardTrade"],
       goodFor: json["goodFor"],
-      vanishOnHarvest: json["vanishOnHarvest"],
       vanishAfterSpawn: json["vanishAfterSpawn"],
       dailyChecklist: json["dailyChecklist"],
       format: TileFormat.fromJson(json["format"]),);
   }
+
+  @override
+  String toString() => toJson().toString();
 
 }
 
@@ -154,7 +148,7 @@ class MergeChain {
   Map<String, dynamic> toJson() {
     return {
       "title": title,
-      "id": id,
+      "id": id.value,
       "subtitle": subtitle,
       "notes": notes,
       "totalStages": totalStages,
@@ -197,7 +191,7 @@ class MergeChain {
   }
 
   @override
-  String toString() => (toJson).toString();
+  String toString() => toJson().toString();
 }
 
 

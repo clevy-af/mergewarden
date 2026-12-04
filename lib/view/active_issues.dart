@@ -5,11 +5,12 @@ import 'package:mergewarden/utils/extension.dart';
 import 'package:mergewarden/view/components/stat_card.dart';
 import 'package:mergewarden/view/discord_invite.dart';
 final List<Map<String, String>> activeIssues = [
+
   {
-    'title': 'Ads Glitch',
-    'description': 'Some players report screen freeze when ads are viewed. No close button, black screen, only restarting fixes the game; but with loss of progress/rewards.',
+    'title': 'Mastery Challenge Glitch',
+    'description': 'Some players report loss of progress/rewards when week resets, even though the challenge had more days till completion. Contact support for rewards.',
     'image': 'mg_logo',
-    'severity': 'Fatal',
+    'severity': 'Workaround',
   },
   {
     'title': 'Task Glitch',
@@ -18,11 +19,11 @@ final List<Map<String, String>> activeIssues = [
     'severity': 'Workaround',
   },
   {
-    'title': 'Overall Lag',
-    'description': 'Loading game, playing events or puzzles might incur a significant lag. Try restarting your device or playing on another device for a while.',
+    'title': 'Ads Glitch',
+    'description': 'Some players report screen freeze when ads are viewed. No close button, black screen, only restarting fixes the game; but with loss of progress/rewards.',
     'image': 'mg_logo',
-    'severity': 'Workaround',
-  },
+    'severity': 'Fatal',
+  }
 ];
 
 class ActiveIssuesDrawer extends StatefulWidget {

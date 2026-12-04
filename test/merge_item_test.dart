@@ -23,7 +23,6 @@ void main() {
       spawnedItems: [const ID('spawn_1')],
       tapRewards: [const ID('tap_1')],
       notes: ['Note 1'],
-      vanishOnHarvest: false,
       vanishAfterSpawn: false,
       format: TileFormat(1, 1),
     );
@@ -54,7 +53,6 @@ void main() {
         spawnedItems: [],
         tapRewards: [],
         notes: [],
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         format: TileFormat(1, 1),
       );
@@ -89,7 +87,6 @@ void main() {
         spawnedItems: [],
         tapRewards: [],
         notes: [],
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         format: TileFormat(1, 1),
       );

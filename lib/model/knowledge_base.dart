@@ -118,7 +118,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [], notes: [
         'This item has been discontinued.'
-      ], vanishOnHarvest: false,
+      ], 
         vanishAfterSpawn: false, format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -145,7 +145,7 @@ List<MergeChain> mergeChains=[
         ],
         tapLimit: 2, notes: [
         'This item has restricted sources.'
-      ], vanishOnHarvest: false,
+      ], 
         vanishAfterSpawn: false, format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -174,7 +174,7 @@ List<MergeChain> mergeChains=[
           ID('item:Swan0'),
         ],
         tapLimit: 3, notes: ['Puzzles now give this stage as reward.'],
-        vanishOnHarvest: false, vanishAfterSpawn: false, format: TileFormat(1, 1),
+         vanishAfterSpawn: false, format: TileFormat(1, 1),
       ),
       MergeItem(
         id: ID('item:Gleaming-Star'),
@@ -201,7 +201,7 @@ List<MergeChain> mergeChains=[
           ID('item:Swan0'),
         ],
         tapLimit: 4, notes: [],
-        vanishOnHarvest: false, vanishAfterSpawn: false, format: TileFormat(1, 1),
+         vanishAfterSpawn: false, format: TileFormat(1, 1),
       ),
       MergeItem(
         id: ID('item:Lustrous-Star'),
@@ -228,7 +228,7 @@ List<MergeChain> mergeChains=[
           ID('item:Swan0'),
         ],
         tapLimit: 5,notes: [],
-        vanishOnHarvest: false, vanishAfterSpawn: false, format: TileFormat(1, 1),
+         vanishAfterSpawn: false, format: TileFormat(1, 1),
       ),
       MergeItem(
         id: ID('item:Peerless-Star'),
@@ -253,7 +253,7 @@ List<MergeChain> mergeChains=[
           ID('item:SwanNest0'),
         ],
         tapLimit: 6, notes: [],
-        vanishOnHarvest: false, vanishAfterSpawn: false, format: TileFormat(2, 2),
+         vanishAfterSpawn: false, format: TileFormat(2, 2),
       ),
     ],
     notes: [
@@ -285,7 +285,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Fine-Antique-Trunk')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Obtained from Zen Gardens.'],
         format: TileFormat(1, 1),
@@ -307,7 +307,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Striking-Antique-Trunk')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -329,7 +329,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Delightful-Antique-Trunk')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -351,7 +351,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Final known stage in the chain.','Can be merged to get bubble in a bubble full of antiques cars, thistles and the like.'],
         format: TileFormat(2, 2),
@@ -362,8 +362,8 @@ List<MergeChain> mergeChains=[
   MergeChain(
     id: ID('chain:Apiaries'),
     title: 'Apiaries',
-    subtitle: '',
-    proChoice: 'Gives Honeybee egg randomly.',
+    subtitle: 'Honey really does grow on trees!',
+    proChoice: 'Gives Honeybee eggs and coins.',
     masterpiece: 12,
     items: [
       MergeItem(
@@ -383,7 +383,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Honey-Tree-Sprout')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -405,7 +405,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Honey-Tree-Sapling')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -427,7 +427,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Growing-Honey-Tree')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -449,7 +449,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Young-Honey-Tree')],
         spawnedItems: [],
         tapRewards: [ID('item:Honeycomb')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -471,7 +471,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Handsome-Honey-Tree')],
         spawnedItems: [],
         tapRewards: [ID('item:Honeycomb')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -493,7 +493,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Lavender-Apiary')],
         spawnedItems: [],
         tapRewards: [ID('item:Honeycomb')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -515,7 +515,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Sunflower-Apiary')],
         spawnedItems: [],
         tapRewards: [ID('item:Honeycomb'), ID('item:Honeycomb')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -537,7 +537,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Midsummer-Apiary')],
         spawnedItems: [],
         tapRewards: [ID('item:Honey-Jar')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -559,7 +559,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Honeysuckle-Apiary')],
         spawnedItems: [],
         tapRewards: [ID('item:Honey-Jar')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -581,7 +581,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wisteria-Apiary')],
         spawnedItems: [],
         tapRewards: [ID('item:Honey-Jar')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -603,7 +603,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Glorious-Apiary')],
         spawnedItems: [],
         tapRewards: [ID('item:Honey-Jar'), ID('item:Honey-Jar')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -625,7 +625,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Magnificent-Bee-Statue')],
         spawnedItems: [],
         tapRewards: [ID('item:Honey-Cache')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -650,14 +650,13 @@ List<MergeChain> mergeChains=[
         tapRewards: [
           ID('item:HoneyBee0')
         ],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Masterpiece'],
         format: TileFormat(1, 1),
       ),
     ],
     notes: [
-      'Honey really does grow on trees!',
       'Seeds can be randomly spawned by the Ponds of stage 5 and onward.',
       'Honey Trees can be obtained as Event rewards.',
       'Playing events is the best way to start the chain as you can earn a stage 5 honey tree.',
@@ -687,7 +686,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Gleaming-Aqua-Trunk')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Available in the shop.'],
         format: TileFormat(1, 1),
@@ -717,7 +716,7 @@ List<MergeChain> mergeChains=[
           ID('chain:Treasure-Chests'),
         ],
         tapLimit: 1,
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(2, 2),
@@ -750,7 +749,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Cobbled-Path')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -772,7 +771,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Rustic-Fence')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -794,7 +793,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Simple-Night-Lamp')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -816,7 +815,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Rustic-Bench')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -838,7 +837,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Rustic-Table')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -860,7 +859,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Fence')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -882,7 +881,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Bench')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -904,7 +903,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Table')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -926,7 +925,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Night-Lamp')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -948,7 +947,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Rustic-Arched-Trellis')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -970,7 +969,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Arched-Trellis')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -992,7 +991,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Gate')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1014,7 +1013,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Rustic-Pavilion')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1036,7 +1035,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Ornate-Pavilion')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1058,7 +1057,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1096,7 +1095,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Various-Wildlife')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns 5 various wildlife.'],
         format: TileFormat(1, 1),
@@ -1119,7 +1118,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Various-Wildlife')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns 7 various wildlife.'],
         format: TileFormat(1, 1),
@@ -1142,7 +1141,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Rare-Stage-4-Wildlife')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns 3 rare stage 4 wildlife.'],
         format: TileFormat(1, 1),
@@ -1165,7 +1164,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Rare-Stage-7-Wildlife')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns 3 rare stage 7 wildlife.'],
         format: TileFormat(1, 1),
@@ -1210,7 +1209,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Normal egg varies: White Bat Egg, Flying Lemur Egg, Ladybug Egg, or Monarch Butterfly Egg.',
@@ -1240,7 +1239,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 1 baskets.'],
         format: TileFormat(1, 1),
@@ -1273,7 +1272,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1300,7 +1299,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 3 hampers.'],
         format: TileFormat(1, 1),
@@ -1341,7 +1340,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Normal egg varies: Green Darner Egg, Eastern Bluebird Egg, or Flying Squirrel Egg.',
@@ -1371,7 +1370,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 1 baskets.'],
         format: TileFormat(1, 1),
@@ -1402,7 +1401,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1430,7 +1429,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 3 hampers.'],
         format: TileFormat(1, 1),
@@ -1468,7 +1467,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Normal egg varies: Honey Bee Egg, Hummingbird Egg, or Long Eared Owl Egg.',
@@ -1498,7 +1497,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 1 baskets.'],
         format: TileFormat(1, 1),
@@ -1527,7 +1526,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1555,7 +1554,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 3 hampers.'],
         format: TileFormat(1, 1),
@@ -1595,7 +1594,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Normal egg varies: Magpie Egg, Woodpecker Egg, or Hog-Nosed Bat Egg.',
@@ -1625,7 +1624,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 1 baskets.'],
         format: TileFormat(1, 1),
@@ -1656,7 +1655,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1684,7 +1683,7 @@ List<MergeChain> mergeChains=[
         ],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging at least three stage 3 hampers.'],
         format: TileFormat(1, 1),
@@ -1697,6 +1696,7 @@ List<MergeChain> mergeChains=[
     title: 'Berry Bushes',
     subtitle: '',
     masterpiece: 20,
+    proChoice: 'Gives tools.',
     items: [
       MergeItem(
         id: ID('item:Sprouting-Berry-Bush'),
@@ -1716,7 +1716,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1739,7 +1739,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1762,7 +1762,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -1785,7 +1785,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1808,7 +1808,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1831,7 +1831,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1854,7 +1854,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1877,7 +1877,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1900,7 +1900,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1923,7 +1923,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1946,7 +1946,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1969,7 +1969,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Berries.'],
         format: TileFormat(1, 1),
@@ -1992,7 +1992,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Masterpiece.'],
         format: TileFormat(1, 1),
@@ -2023,8 +2023,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Coin-Hideout')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+        capacity: 5,
         vanishAfterSpawn: false,
         notes: ['Storage increased by 5.'],
         format: TileFormat(1, 1),
@@ -2046,8 +2045,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Coin-Stash')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+        capacity: 20,
         vanishAfterSpawn: false,
         notes: ['Storage increased by 20.'],
         format: TileFormat(1, 1),
@@ -2069,8 +2067,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Coin-Storehouse')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 75,
+
         vanishAfterSpawn: false,
         notes: ['Storage increased by 75.'],
         format: TileFormat(1, 1),
@@ -2092,8 +2091,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Coin-Repository')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 250,
+
         vanishAfterSpawn: false,
         notes: ['Storage increased by 250.'],
         format: TileFormat(1, 1),
@@ -2115,8 +2115,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Coin-Vault')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 800,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Storage increased by 800.'],
         format: TileFormat(1, 1),
@@ -2138,8 +2139,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Coin-Treasury')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 2500,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Storage increased by 2500.'],
         format: TileFormat(1, 1),
@@ -2161,8 +2163,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Garden-Bank')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 10000,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Storage increased by 10000.'],
         format: TileFormat(1, 1),
@@ -2184,11 +2187,12 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 50000,
+
         vanishAfterSpawn: false,
-        notes: ['Storage increased by 50000.', 'Masterpiece.'],
-        format: TileFormat(1, 1),
+        notes: ['Storage increased by 50000.', 'Temples of Gold hold more gold in same amount of squares.'],
+        format: TileFormat(2, 2),
       ),
     ],
     notes: [],
@@ -2215,8 +2219,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Solid-Coins')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 1,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Gold collected: 1 gold.'],
         format: TileFormat(1, 1),
@@ -2238,8 +2243,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Pile-of-Coins')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 4,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Gold collected: 4 gold.'],
         format: TileFormat(1, 1),
@@ -2261,8 +2267,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Stash-of-Coins')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 15,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Gold collected: 15 gold.'],
         format: TileFormat(1, 1),
@@ -2284,8 +2291,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Heap-of-Coins')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 50,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Gold collected: 50 gold.'],
         format: TileFormat(1, 1),
@@ -2307,8 +2315,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Gold-Bars')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 175,
+
         vanishAfterSpawn: false,
         notes: ['Gold collected: 175 gold.'],
         format: TileFormat(1, 1),
@@ -2330,8 +2339,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Mountain-of-Gold')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 550,
+
         vanishAfterSpawn: false,
         notes: ['Gold collected: 550 gold.'],
         format: TileFormat(1, 1),
@@ -2353,8 +2363,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Gold-Collection')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 2000,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Gold collected: 2000 gold.'],
         format: TileFormat(1, 1),
@@ -2376,8 +2387,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Temple-of-Gold')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 7500,
+
         vanishAfterSpawn: false,
         notes: ['Gold collected: 7500 gold.'],
         format: TileFormat(1, 1),
@@ -2399,10 +2411,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 25000,
+
         vanishAfterSpawn: false,
-        notes: ['Gold collected: 25000 gold.', 'Masterpiece.'],
+        notes: ['Gold collected: 25000 gold.', ],
         format: TileFormat(1, 1),
       ),
     ],
@@ -2432,7 +2445,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -2455,7 +2468,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -2468,6 +2481,7 @@ List<MergeChain> mergeChains=[
     title: 'Exotic Flora',
     subtitle: 'These exquisite pinnacles of horticulture grow wildflowers nearby.',
     masterpiece: 22,
+    proChoice: 'Spawns wildflowers, get roman ruins randomly.',
     items: [
       MergeItem(
         id: ID('item:Curious-Seeds'),
@@ -2487,7 +2501,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Seed stage.', 'No tap loot.', 'No spawn loot.'],
         format: TileFormat(1, 1),
@@ -2510,7 +2524,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: None.', 'Spawn loot: None.'],
         format: TileFormat(1, 1),
@@ -2533,7 +2547,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Gardening-Glove')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Daisy, Forget-Me-Not.'],
         format: TileFormat(1, 1),
@@ -2556,7 +2570,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Gardening-Glove')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Daisy, Forget-Me-Not.'],
         format: TileFormat(1, 1),
@@ -2579,7 +2593,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Gardening-Glove')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Daisy, Forget-Me-Not.'],
         format: TileFormat(1, 1),
@@ -2602,7 +2616,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Hand-Rake')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Daisy, Forget-Me-Not, Poppy.'],
         format: TileFormat(1, 1),
@@ -2625,7 +2639,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Hand-Rake')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Daisy, Forget-Me-Not, Poppy.'],
         format: TileFormat(1, 1),
@@ -2648,7 +2662,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Hand-Rake')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Daisy, Forget-Me-Not, Poppy.'],
         format: TileFormat(1, 1),
@@ -2671,7 +2685,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Shears')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Forget-Me-Not, Poppy, Hosta.'],
         format: TileFormat(1, 1),
@@ -2694,7 +2708,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Shears')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Forget-Me-Not, Poppy, Hosta.'],
         format: TileFormat(1, 1),
@@ -2717,9 +2731,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Shears')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Spawn loot: Poppy, Hosta.', 'Masterpiece.'],
+        notes: ['Spawn loot: Poppy, Hosta.', ],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -2741,7 +2755,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Shears')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -2777,7 +2791,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Rare shard.'],
         format: TileFormat(1, 1),
@@ -2800,20 +2814,20 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Merging unleashes a ton of Wildlife.',
-          'Each egg releases many Stage 1 Wildlife and a couple of Stage 3 Wildlife.',
-          'It can spawn any/all types of Normal and Rare Wildlife.',
+          'Each egg releases 30+ Stage 1 Wildlife and a couple of Stage 3 Wildlife.',
+          'It can spawn any types of Normal / Rare Wildlife.',
         ],
         format: TileFormat(1, 1),
       ),
     ],
     notes: [
-      'Merging five of any one item is always a good idea.',
+      'Merging five is always a good idea.',
       'Faberge Egg Shards and Eggs are rare.',
-      'Shards and Eggs can come from Puzzles, Events, Daily Packages, and some Precious Gems packs.',
+      'Shards and Eggs can come from Events, Daily Packages,Token shop, and some Precious Gems packs.',
     ],
   ),
   MergeChain(
@@ -2840,9 +2854,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Available at the Shop.'],
+        notes: ['Available in the Shop.'],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -2863,13 +2877,13 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Best bang for your buck: buy 5 and merge to get 2.'],
+        notes: [' gives better flowers.'],
         format: TileFormat(1, 1),
       ),
     ],
-    notes: ['Buy 5 trunks at a time and merge to get 2 Stunning Floral Trunks.'],
+    notes: ['Buy 5 trunks at a time and merge.'],
   ),
   MergeChain(
     id: ID('chain:Fountains'),
@@ -2891,11 +2905,11 @@ List<MergeChain> mergeChains=[
         gemPrice: null,
         helpfulTips: [],
         harvestRewards: [],
-        mergingRewards: [ID('item:Grand-Fountain')],
+        mergingRewards: [ID('item:Grand-Fountain'),ID('item:Sundial-Statue')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        spawnCount: 1,
         vanishAfterSpawn: false,
         notes: ['Can be bought with Precious Gems at the Shop.', 'May also be received as an event reward.'],
         format: TileFormat(1, 1),
@@ -2914,13 +2928,13 @@ List<MergeChain> mergeChains=[
         gemPrice: null,
         helpfulTips: [],
         harvestRewards: [],
-        mergingRewards: [ID('item:Fish-Sculpture-Fountain')],
+        mergingRewards: [ID('item:Fish-Sculpture-Fountain'),ID('item:Sundial-Statue')],
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['May also be received as an event reward.'],
+        notes: ['May also be received as an event reward. Available in Fishing event Token shop. Rotates in shop for gems.'],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -2937,11 +2951,11 @@ List<MergeChain> mergeChains=[
         gemPrice: null,
         helpfulTips: [],
         harvestRewards: [],
-        mergingRewards: [ID('item:Mermaid-Sculpture-Fountain')],
+        mergingRewards: [ID('item:Mermaid-Sculpture-Fountain'),ID('item:Sundial-Statue')],
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['May also be received as an event reward.'],
         format: TileFormat(1, 1),
@@ -2960,11 +2974,11 @@ List<MergeChain> mergeChains=[
         gemPrice: null,
         helpfulTips: [],
         harvestRewards: [],
-        mergingRewards: [ID('item:Unidolphasus-Sculpture-Fountain')],
+        mergingRewards: [ID('item:Unidolphasus-Sculpture-Fountain'),ID('item:Sundial-Statue')],
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['May also be received as an event reward.'],
         format: TileFormat(1, 1),
@@ -2987,18 +3001,19 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Merging can get you Wildlife Eggs.', 'Masterpiece.'],
+        notes: [],
         format: TileFormat(1, 1),
       ),
     ],
-    notes: ['Along with the higher stages of the Fountains, merging can get you Wildlife Eggs.'],
+    notes: ['Along with the higher stages of the Fountains, merging gives Garden Statues'],
   ),
   MergeChain(
     id: ID('chain:Fruit-Trees'),
     title: 'Fruit Trees',
     subtitle: '',
+    proChoice: 'Spawns wildflowers, gives green darner eggs',
     masterpiece: 8,
     items: [
       MergeItem(
@@ -3019,7 +3034,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3042,7 +3057,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: none.'],
         format: TileFormat(1, 1),
@@ -3065,7 +3080,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Sprout.'],
         format: TileFormat(1, 1),
@@ -3088,7 +3103,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Sprout.'],
         format: TileFormat(1, 1),
@@ -3111,7 +3126,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Sprout.'],
         format: TileFormat(1, 1),
@@ -3134,7 +3149,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Sprout.'],
         format: TileFormat(1, 1),
@@ -3157,7 +3172,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Sprout.'],
         format: TileFormat(1, 1),
@@ -3180,7 +3195,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Dandelion')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Dandelion.'],
         format: TileFormat(1, 1),
@@ -3203,7 +3218,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Dandelion')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Dandelion.'],
         format: TileFormat(1, 1),
@@ -3226,7 +3241,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Dandelion')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Dandelion.'],
         format: TileFormat(1, 1),
@@ -3249,7 +3264,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Buttercup')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns: Buttercup.'],
         format: TileFormat(1, 1),
@@ -3273,7 +3288,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Buttercup'), ID('item:Daisy'), ID('item:Forget-Me-Not')],
         tapRewards: [ID('item:Buttercup'), ID('item:Daisy'), ID('item:Forget-Me-Not')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           // 'Masterpiece gives a bunch of Green Darner eggs when first made.'
@@ -3287,7 +3302,7 @@ List<MergeChain> mergeChains=[
       'Tap Rosebushes.',
       'Buy Floral Trunks in the Shop.',
       'Spawned by Ornamental Vases.',
-      'Harvesting or merging the fruits yields more coins than direct selling.',
+      'Direct selling yields more coins(face value) than harvesting or merging the fruits which allows you to merge the coins. ',
     ],
   ),
   MergeChain(
@@ -3314,7 +3329,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3337,7 +3352,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3360,7 +3375,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3383,7 +3398,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3406,7 +3421,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3429,7 +3444,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3452,7 +3467,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting the fruit may give more coins than merging.'],
         format: TileFormat(1, 1),
@@ -3467,6 +3482,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Garden-Gnomes'),
     title: 'Garden Gnomes',
     subtitle: '',
+    proChoice: 'Spawns molehills,gives a crowned hairstreak.',
     masterpiece: 17,
     items: [
       MergeItem(
@@ -3486,7 +3502,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Compost')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Obtainable once in the Shop for 250 Coins.', 'Limited availability in offers for cash.', 'Spawn loot: Compost.'],
         format: TileFormat(1, 1), gemPrice: null,
@@ -3509,7 +3525,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Compost')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Upgradeable with gems.', 'Spawn loot: Compost.'],
         format: TileFormat(1, 1), gemPrice: null,
@@ -3532,7 +3548,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Compost')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Compost.'],
         format: TileFormat(1, 1),
@@ -3556,7 +3572,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Compost'), ID('item:Upturned-Soil')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Compost and Upturned Soil.'],
         format: TileFormat(1, 1),
@@ -3580,7 +3596,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Upturned-Soil')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Upturned Soil.'],
         format: TileFormat(1, 1),
@@ -3604,7 +3620,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Upturned-Soil')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Upturned Soil.'],
         format: TileFormat(1, 1),
@@ -3628,7 +3644,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Small-Mound')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Small Mound.'],
         format: TileFormat(1, 1),
@@ -3652,7 +3668,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Small-Mound')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Small Mound.'],
         format: TileFormat(1, 1),
@@ -3676,7 +3692,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Small-Mound')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Small Mound.'],
         format: TileFormat(1, 1),
@@ -3699,7 +3715,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Mole-Den')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Mole Den.'],
         format: TileFormat(1, 1), harvestRewards: [],
@@ -3722,7 +3738,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Mole-Den')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Mole Den.'],
         format: TileFormat(1, 1),
@@ -3746,7 +3762,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Mole-Den')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawn loot: Mole Den.'],
         format: TileFormat(1, 1),
@@ -3770,7 +3786,7 @@ List<MergeChain> mergeChains=[
         tapRewards: [],
 
         mergingRewards: [ ID('item:CrownedHairstreak0')],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Masterpiece.', 'Spawn loot: Mole Cove.'],
         format: TileFormat(1, 1), gemPrice: null,
@@ -3807,7 +3823,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3830,7 +3846,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3853,7 +3869,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3876,7 +3892,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3899,7 +3915,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging Fountains can produce these and Wildlife Eggs.'],
         format: TileFormat(1, 1),
@@ -3912,6 +3928,7 @@ List<MergeChain> mergeChains=[
     title: 'Garden Guardians',
     subtitle: 'Peculiar statues guard the maze,vines and roses surround them.',
     masterpiece: 23,
+    proChoice: 'Gives booster shards.',
     items: [
       MergeItem(
         id: ID('item:Egg-Relic'),
@@ -3931,7 +3948,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3954,7 +3971,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -3977,7 +3994,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -4000,7 +4017,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -4025,7 +4042,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging produce boosters.'],
         format: TileFormat(1, 1),
@@ -4050,7 +4067,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging produce boosters.'],
         format: TileFormat(1, 1),
@@ -4073,7 +4090,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging produce boosters.'],
         format: TileFormat(1, 1),
@@ -4096,7 +4113,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging produce boosters.'],
         format: TileFormat(1, 1),
@@ -4120,7 +4137,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging produce boosters.'],
         format: TileFormat(1, 1),
@@ -4133,6 +4150,7 @@ List<MergeChain> mergeChains=[
     title: 'Gardening Tools',
     subtitle: '',
     masterpiece: 18,
+    proChoice: 'Gives decoration items.',
     items: [
       MergeItem(
         id: ID('item:Gardening-Glove'),
@@ -4152,7 +4170,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['No tap loot.'],
         format: TileFormat(1, 1),
@@ -4175,7 +4193,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['No tap loot.'],
         format: TileFormat(1, 1),
@@ -4198,7 +4216,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['No tap loot.'],
         format: TileFormat(1, 1),
@@ -4221,7 +4239,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['No tap loot.'],
         format: TileFormat(1, 1),
@@ -4244,7 +4262,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['No tap loot.'],
         format: TileFormat(1, 1),
@@ -4267,7 +4285,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Gravel-Path')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Gravel Path.'],
         format: TileFormat(1, 1),
@@ -4290,7 +4308,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Cobbled-Path')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Cobbled Path.'],
         format: TileFormat(1, 1),
@@ -4313,7 +4331,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Rustic-Fence')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Rustic Fence.'],
         format: TileFormat(1, 1),
@@ -4335,7 +4353,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Simple-Night-Lamp')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Simple Night Lamp.'],
         format: TileFormat(1, 1), harvestRewards: [],
@@ -4358,7 +4376,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Rustic-Bench')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Rustic Bench.'],
         format: TileFormat(1, 1),
@@ -4381,7 +4399,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Rustic-Table')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Rustic Table.'],
         format: TileFormat(1, 1),
@@ -4404,7 +4422,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Fence')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Ornate Fence.'],
         format: TileFormat(1, 1),
@@ -4427,7 +4445,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Bench')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Ornate Bench.'],
         format: TileFormat(1, 1),
@@ -4450,7 +4468,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Table')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Ornate Table.'],
         format: TileFormat(1, 1),
@@ -4473,7 +4491,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Night-Lamp')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Ornate Night Lamp.'],
         format: TileFormat(1, 1),
@@ -4496,7 +4514,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Rustic-Arched-Trellis')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Rustic Arched Trellis.'],
         format: TileFormat(1, 1),
@@ -4519,7 +4537,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Arched-Trellis')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Ornate Arched Trellis.'],
         format: TileFormat(1, 1),
@@ -4542,7 +4560,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Gate')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Ornate Gate.'],
         format: TileFormat(1, 1),
@@ -4565,7 +4583,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Rustic-Pavillion')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tap loot: Rustic Pavillion.'],
         format: TileFormat(1, 1),
@@ -4588,7 +4606,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Ornate-Pavillion')],
         tapRewards: [],
         goodFor:'Ornate Pavillion',
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Masterpiece.', 'Tap loot: Ornate Pavillion.'],
         format: TileFormat(1, 1),
@@ -4596,13 +4614,14 @@ List<MergeChain> mergeChains=[
     ],
     notes: [
       'Higher stage tools can be tapped for Aspirational Decor.',
-      'Aspirational Decor items are not mergeable and can be sold for gold if needed.',
+      'Aspirational Decor items are not mergeable.',
     ],
   ),
   MergeChain(
     id: ID('chain:Grasses'),
     title: 'Grasses',
     subtitle: '',
+    proChoice: 'Gives oak trees,green darner eggs/nests,wildflowers, & coins.',
     masterpiece: 3,
     items: [
       MergeItem(
@@ -4623,7 +4642,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['If not merged in time, turns into Pebbles.'],
         format: TileFormat(1, 1),
@@ -4646,7 +4665,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest reward: Acorn.'],
         format: TileFormat(1, 1),
@@ -4669,7 +4688,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest reward: Acorn.'],
         format: TileFormat(1, 1),
@@ -4692,7 +4711,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest reward: Acorn.'],
         format: TileFormat(1, 1),
@@ -4715,7 +4734,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest reward: Oak Sapling.'],
         format: TileFormat(1, 1),
@@ -4738,7 +4757,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest reward: Oak Sapling.'],
         format: TileFormat(1, 1),
@@ -4761,7 +4780,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest reward: Oak Sapling.'],
         format: TileFormat(1, 1),
@@ -4784,7 +4803,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest rewards: Oak Sapling, Growing Oak.'],
         format: TileFormat(1, 1),
@@ -4808,16 +4827,16 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:GreenDarner0')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.', 'Harvest rewards include Oak Sapling and Growing Oak, plus extra rewards mentioned in the source.'],
+        notes: [ 'Harvest rewards include Oak Sapling and Growing Oak, plus extra rewards mentioned in the source.'],
         format: TileFormat(1, 1),
       ),
     ],
     notes: [
       'Grasses spawn around Ponds of stage 5 and up.',
       'Harvesting Grasses gives Oak Trees.',
-      'The masterpiece can also give green darner eggs, nests, baskets, coins, and wildflowers.',
+      'The masterpiece can also give green darner eggs/nests, baskets, coins, and wildflowers.',
     ],
   ),
   MergeChain(
@@ -4843,8 +4862,8 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Balloon-Cluster')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 1,
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -4866,8 +4885,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 4,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -4899,7 +4919,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -4922,7 +4942,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -4945,7 +4965,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Merging can also yield Honey Bee Eggs, Coins, and Baskets.'],
         format: TileFormat(1, 1),
@@ -4968,7 +4988,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Spawns rewards when tapped; then should be sold.'],
         format: TileFormat(1, 1),
@@ -4980,6 +5000,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Mole-Hills'),
     title: 'Mole Hills',
     subtitle: 'Merge to grow and foster a source of hidden treasures.',
+    proChoice: 'Gives monarch butterfly eggs and nests.',
     masterpiece: 4,
     items: [
       MergeItem(
@@ -5000,7 +5021,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5023,7 +5044,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5046,7 +5067,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5069,7 +5090,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting stage 4 and up can yield Compost, Wild Flowers, or Nectar.'],
         format: TileFormat(1, 1),
@@ -5092,7 +5113,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can also yield Wild Flowers or Nectar.'],
         format: TileFormat(1, 1),
@@ -5115,7 +5136,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can also yield Wild Flowers or Nectar.'],
         format: TileFormat(1, 1),
@@ -5138,7 +5159,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can also yield Wild Flowers or Nectar.'],
         format: TileFormat(1, 1),
@@ -5161,7 +5182,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can also yield Wild Flowers or Nectar.'],
         format: TileFormat(1, 1),
@@ -5184,7 +5205,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can also yield Wild Flowers or Nectar.'],
         format: TileFormat(2, 2),
@@ -5207,7 +5228,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can also yield Wild Flowers or Nectar.'],
         format: TileFormat(2, 2),
@@ -5231,7 +5252,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:MysteryBird0'),ID('item:MonarchButterfly0'),ID('item:Puddles')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Occasionally lights up for rewards.'],
         format: TileFormat(3, 3),
@@ -5267,7 +5288,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5290,7 +5311,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5313,7 +5334,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5336,7 +5357,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5359,7 +5380,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Obtained from Supply Crates, Antique Trunks, Appian Way, Vines, and Mushrooms.',
@@ -5373,6 +5394,7 @@ List<MergeChain> mergeChains=[
   MergeChain(
     id: ID('chain:Mushrooms'),
     title: 'Mushrooms',
+    proChoice: 'Gives magpie egg/nests.',
     subtitle: '',
     masterpiece: 11,
     items: [
@@ -5394,7 +5416,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5417,7 +5439,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5440,7 +5462,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5463,7 +5485,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5486,7 +5508,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5509,7 +5531,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5532,7 +5554,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5555,7 +5577,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5578,7 +5600,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5601,7 +5623,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest only when lit.'],
         format: TileFormat(1, 1),
@@ -5625,7 +5647,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Magpie0')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5660,8 +5682,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Blue-Nectar')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 1,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5683,8 +5706,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Red-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 4,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5706,8 +5730,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Amber-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 16,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5731,8 +5756,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Orange-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 64,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5754,8 +5780,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Refined-Azure-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 256,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5777,8 +5804,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Refined-Blue-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 1024,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5800,8 +5828,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Refined-Orange-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 4096,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5823,8 +5852,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Rainbow-Nectar')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+
+        capacity: 16384,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5846,8 +5876,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Flawless-Nectar')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 65536,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5869,8 +5900,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 327680,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -5886,6 +5918,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Oak-Trees'),
     title: 'Oak Trees',
     subtitle: '',
+    proChoice: 'Gives wood and blue fireflies.',
     masterpiece: 5,
     items: [
       MergeItem(
@@ -5906,7 +5939,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Seed.'],
         format: TileFormat(1, 1),
@@ -5929,7 +5962,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Seed stage has no harvest loot.'],
         format: TileFormat(1, 1),
@@ -5952,7 +5985,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can also yield Acorn.'],
         format: TileFormat(1, 1),
@@ -5975,7 +6008,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can also yield Timber Cuts and Acorn.'],
         format: TileFormat(1, 1),
@@ -5998,7 +6031,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can also yield Timber Pile and Acorn.'],
         format: TileFormat(1, 1),
@@ -6021,7 +6054,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6044,7 +6077,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6067,7 +6100,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6090,7 +6123,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(2, 2),
@@ -6113,7 +6146,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(2, 2),
@@ -6137,9 +6170,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Strange-Slab'),ID('item:Blue-Ghost-Fireflies'),],
         tapRewards: [ID('item:MonarchButterfly0'), ID('item:Strange-Slab'), ID('item:Bundle-of-Timber')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.', 'First 30 taps can give Monarch Butterfly eggs, Strange Slab, and Bundle of Timber.', 'Occasionally drops Rocks, Wild Flowers, and Coins.', 'Can be harvested for Bundle of Timber, Lengths of Timber, Elegant Chest, Dainty Brown Basket, and Abundant Brown Hamper.'],
+        notes: [ 'First 30 taps can give Monarch Butterfly eggs, Strange Slab, and Bundle of Timber.', 'Occasionally drops Rocks, Wild Flowers, and Coins.', 'Can be harvested for Bundle of Timber, Lengths of Timber, Elegant Chest, Dainty Brown Basket, and Abundant Brown Hamper.'],
         format: TileFormat(2, 2),
       ),
     ],
@@ -6172,7 +6205,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6195,7 +6228,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6211,6 +6244,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Ornamental-Vases'),
     title: 'Ornamental Vases',
     subtitle: 'These refined masterpieces grow Fruit Trees nearby.',
+    proChoice:'Spawns fruit trees, gives tools, get rocks.',
     masterpiece: 21,
     items: [
       MergeItem(
@@ -6231,7 +6265,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6254,7 +6288,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Seed'), ID('item:Strange-Slab'), ID('item:Eggs')],
         tapRewards: [ID('item:Gardening-Glove')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6277,7 +6311,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Seed'), ID('item:Strange-Slab'), ID('item:Eggs')],
         tapRewards: [ID('item:Gardening-Glove')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6300,7 +6334,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Seed'), ID('item:Fruit-Tree-Sprout'), ID('item:Strange-Slab'), ID('item:Eggs')],
         tapRewards: [ID('item:Gardening-Glove')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6323,7 +6357,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout'), ID('item:Seedling-Fruit-Tree'), ID('item:Strange-Slab'), ID('item:Eggs')],
         tapRewards: [ID('item:Hand-Rake')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6346,7 +6380,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout'), ID('item:Seedling-Fruit-Tree'), ID('item:Unusual-Boulder'), ID('item:Eggs')],
         tapRewards: [ID('item:Hand-Rake')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6369,7 +6403,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout'), ID('item:Seedling-Fruit-Tree'), ID('item:Unusual-Boulder'), ID('item:Eggs')],
         tapRewards: [ID('item:Hand-Rake')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6392,7 +6426,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout'), ID('item:Seedling-Fruit-Tree'), ID('item:Budding-Fruit-Tree')],
         tapRewards: [ID('item:Trowel')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6415,7 +6449,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout'), ID('item:Seedling-Fruit-Tree'), ID('item:Budding-Fruit-Tree')],
         tapRewards: [ID('item:Trowel')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 2 and onward can spawn Fruit Trees if there are free tiles nearby.'],
         format: TileFormat(1, 1),
@@ -6438,7 +6472,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6462,9 +6496,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.'],
+        notes: [],
         format: TileFormat(1, 1),
       ),
     ],
@@ -6479,6 +6513,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Ponds'),
     title: 'Ponds',
     subtitle: '',
+    proChoice: 'Gives booster shards, mystery mammal eggs/nests.',
     masterpiece: 6,
     items: [
       MergeItem(
@@ -6499,7 +6534,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 3 or smaller will dry up and turn into a mushroom.'],
         format: TileFormat(1, 1),
@@ -6522,7 +6557,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 3 or smaller will dry up and turn into a mushroom.'],
         format: TileFormat(1, 1),
@@ -6545,7 +6580,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Stage 3 or smaller will dry up and turn into a mushroom.'],
         format: TileFormat(1, 1),
@@ -6568,7 +6603,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not dry up.'],
         format: TileFormat(1, 1),
@@ -6591,7 +6626,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not dry up.'],
         format: TileFormat(1, 1),
@@ -6614,7 +6649,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not dry up.'],
         format: TileFormat(1, 1),
@@ -6637,7 +6672,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not dry up.'],
         format: TileFormat(1, 1),
@@ -6660,7 +6695,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not dry up.'],
         format: TileFormat(1, 1),
@@ -6684,7 +6719,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Honey-Tree-Seed'), ID('item:Mossy-Pebble'), ID('item:Booster-Shards'), ID('item:MysteryMammal0'), ID('item:Elegant-Chest')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Occasionally lights up; tap for rewards.'],
         format: TileFormat(1, 1),
@@ -6702,6 +6737,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Poplar-Trees'),
     title: 'Poplar Trees',
     subtitle: '',
+    proChoice: 'Gives pots of riches, wildlfowers, mystery insect eggs, coins.',
     masterpiece: 1,
     items: [
       MergeItem(
@@ -6722,7 +6758,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Leaf stage.'],
         format: TileFormat(1, 1),
@@ -6745,7 +6781,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6768,7 +6804,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6791,7 +6827,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6814,7 +6850,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Roman-Ruins')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can sometimes produce Stage 1 Roman Ruins when merged.', 'Rich harvest source.'],
         format: TileFormat(1, 1),
@@ -6837,7 +6873,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Roman-Ruins')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can sometimes produce Stage 1 Roman Ruins when merged.', 'Rich harvest source.'],
         format: TileFormat(1, 1),
@@ -6860,7 +6896,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6883,7 +6919,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6906,7 +6942,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6929,7 +6965,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6952,7 +6988,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -6976,7 +7012,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Pot-Of-Riches'),ID('item:LongEaredOwl0')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [ 'Cannot be harvested, so keep another stage for rewards.'],
         format: TileFormat(1, 1),
@@ -7010,8 +7046,8 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Immaculate-Gem')],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 1,
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7033,8 +7069,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Flawless-Gem')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+        capacity: 4,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7051,17 +7086,16 @@ List<MergeChain> mergeChains=[
         dailyChecklist: false,
         sellValue: null,
         gemPrice: null,
-        helpfulTips: ['25 Gems a day for 30 days is a very good deal if collected daily.'],
+        helpfulTips: [],
         harvestRewards: [],
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
+        capacity: 15,
         vanishAfterSpawn: false,
         notes: [
           'Used to buy nests, open hampers and baskets, and get help in puzzles.',
-          'Can be obtained by tapping the Mysterious Vein or Gorgeous Vein, or by buying from the Shop.',
+          'Can be obtained by tapping the Mysterious Vein or Gorgeous Vein, or by buying from the Shop or Web Store.',
         ],
         format: TileFormat(1, 1),
       ),
@@ -7092,7 +7126,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7115,7 +7149,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7138,7 +7172,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be spawned by the Dutch Windmill or tapped from the Ancient Aqueduct.'],
         format: TileFormat(1, 1),
@@ -7160,14 +7194,13 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
-        notes: ['Can be spawned by the Dutch Windmill or tapped from the Ancient Aqueduct.'],
-        format: TileFormat(1, 1),
+        notes: [],
+        format: TileFormat(2, 2),
       ),
     ],
     notes: [
+      'Can be spawned by the Dutch Windmill or tapped from the Ancient Aqueduct.',
       'Boosters can be obtained as a bonus when charging Gems with real money, from the Shop with gems, as Events rewards, from the Dutch Windmill, or by tapping the Ancient Aqueduct.',
     ],
   ),
@@ -7175,6 +7208,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Rocks'),
     title: 'Rocks',
     subtitle: 'The humble rock is packed full of history, merge to discover artefacts.',
+    proChoice: 'Gives zen stones,mystery mammal eggs/nests,pebbles.',
     masterpiece: 14,
     items: [
       MergeItem(
@@ -7195,7 +7229,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Great source of Pebbles and Zen Stones.'],
         format: TileFormat(1, 1),
@@ -7218,7 +7252,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Great source of Pebbles and Zen Stones.'],
         format: TileFormat(1, 1),
@@ -7241,7 +7275,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Great source of Pebbles and Zen Stones.'],
         format: TileFormat(1, 1),
@@ -7264,7 +7298,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [ID('item:Zen-Stone')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be tapped for 1 Zen Stone when ready.'],
         format: TileFormat(1, 1),
@@ -7287,7 +7321,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [ID('item:Zen-Stone')],
 
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be tapped for 1 Zen Stone when ready.'],
         format: TileFormat(1, 1),
@@ -7310,7 +7344,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [ID('item:Zen-Stone')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be tapped for 1 Zen Stone when ready.'],
         format: TileFormat(1, 1),
@@ -7333,7 +7367,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Zen-Stone')],
         tapRewards: [ID('item:Zen-Stone')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be tapped for 1 Zen Stone when ready.'],
         format: TileFormat(1, 1),
@@ -7356,9 +7390,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Firefly')],
         tapRewards: [ID('item:MysteryMammal0'), ID('item:Mammal-Nest')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.', 'Cannot be tapped for Zen Stones.', 'Produces Fireflies while active in the garden.'],
+        notes: [ 'Cannot be tapped for Zen Stones.', 'Produces Fireflies while active in the garden.'],
         format: TileFormat(1, 1),
       ),
     ],
@@ -7373,6 +7407,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Roman-Ruins'),
     title: 'Roman Ruins',
     subtitle: 'Illustrious archeological discoveries from bygone golden age.',
+    proChoice: 'Gives pots of riches, poplar trees.',
     masterpiece: 15,
     items: [
       MergeItem(
@@ -7393,7 +7428,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can appear randomly when merging Poplar Trees.', 'Can sometimes be purchased at the end of a level for 5 Precious Gems.'],
         format: TileFormat(1, 1),
@@ -7416,7 +7451,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7439,7 +7474,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7462,7 +7497,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7485,7 +7520,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7508,7 +7543,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7531,7 +7566,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7554,7 +7589,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Final pre-masterpiece stage.'],
         format: TileFormat(1, 1),
@@ -7576,7 +7611,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(2, 3),
@@ -7613,7 +7648,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7636,7 +7671,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7659,7 +7694,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -7682,7 +7717,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Vegetable-Nursery')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by harvesting Poplar Trees stage 4+ or Mossy Timber stage 3+.'],
         format: TileFormat(1, 1),
@@ -7705,9 +7740,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Vegetable-Nursery')],
         tapRewards: [ID('item:Vegetable-Nursery')],
         tapLimit: 1,
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: true,
-        notes: ['Masterpiece.', 'Tap to collect 3 Vegetable Nurseries, then it spawns 5 more and disappears.'],
+        notes: [ 'Tap to collect 3 Vegetable Nurseries, then it spawns 5 more and disappears.'],
         format: TileFormat(1, 1),
       ),
     ],
@@ -7740,7 +7775,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Seed')],
         tapRewards: [ID('item:Fruit-Tree-Seed')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Random Puzzle reward.', 'Costs 40 Gems.', 'Generates Fruit Tree Seed.'],
         format: TileFormat(1, 1),
@@ -7763,7 +7798,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Seed')],
         tapRewards: [ID('item:Fruit-Tree-Seed')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be bought in the 24 Hours Daily Shop with gems.', 'May also be selected as a special event reward.', 'Generates Fruit Tree Seed.'],
         format: TileFormat(1, 1),
@@ -7786,7 +7821,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout')],
         tapRewards: [ID('item:Fruit-Tree-Sprout')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates Fruit Tree Sprout.'],
         format: TileFormat(1, 1),
@@ -7809,7 +7844,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Fruit-Tree-Sprout')],
         tapRewards: [ID('item:Fruit-Tree-Sprout'), ID('item:Fruit-Tree-Sprout')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates 2 Fruit Tree Sprouts.'],
         format: TileFormat(1, 1),
@@ -7832,7 +7867,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Seedling-Fruit-Tree')],
         tapRewards: [ID('item:Seedling-Fruit-Tree')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates Seedling Fruit Tree.'],
         format: TileFormat(1, 1),
@@ -7855,10 +7890,10 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Seedling-Fruit-Tree'), ID('item:Seedling-Fruit-Tree')],
         tapRewards: [ID('item:Seedling-Fruit-Tree'), ID('item:Seedling-Fruit-Tree')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Generates 2 Seedling Fruit Trees.', 'Merging 3 gives a Fascinating Egg Nest plus 3 Rose Trellis.'],
-        format: TileFormat(1, 1),
+        notes: ['Generates 2 Seedling Fruit Trees.', 'Merging these gives a Fascinating Egg Nest plus 3 Rose Trellis.'],
+        format: TileFormat(2, 2),
       ),
     ],
     notes: [
@@ -7891,7 +7926,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Wild-Flower')],
         tapRewards: [ID('item:Wild-Flower')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be obtained by merging Rosebushes.', 'Generates Wild Flowers when tapped.'],
         format: TileFormat(1, 1),
@@ -7914,7 +7949,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Wild-Flower')],
         tapRewards: [ID('item:Wild-Flower')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Higher stage in the Secret Wells chain.', 'Generates Wild Flowers when tapped.'],
         format: TileFormat(1, 1),
@@ -7948,10 +7983,10 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Timber-Cuts')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
+        capacity: 1,
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [ 'Can be tapped from Wood Storage.'],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -7971,10 +8006,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Timber-Pile')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 4,
+
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [ 'Can be tapped from Wood Storage.'],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -7994,10 +8030,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Bundle-of-Timber')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 15,
+
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [ 'Can be tapped from Wood Storage.'],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -8017,10 +8054,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Lengths-of-Timber')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 50,
+
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [ ],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -8029,7 +8067,7 @@ List<MergeChain> mergeChains=[
         stage: 5,
         description: '',
         descriptors: [],
-        sourced: [ID('item:Oak-Trees'), ID('item:Wood-Storage')],
+        sourced: [ID('item:Oak-Trees')],
         daisyQuests: [],
         richardTrade: false,
         dailyChecklist: false,
@@ -8040,10 +8078,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Stack-of-Timber')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
+        capacity: 175,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -8052,7 +8091,7 @@ List<MergeChain> mergeChains=[
         stage: 6,
         description: '',
         descriptors: [],
-        sourced: [ID('item:Oak-Trees'), ID('item:Wood-Storage')],
+        sourced: [ID('item:Oak-Trees')],
         daisyQuests: [],
         richardTrade: false,
         dailyChecklist: false,
@@ -8063,10 +8102,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Sturdy-Timber-Pile')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
+        capacity: 550,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [ ],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -8075,7 +8115,7 @@ List<MergeChain> mergeChains=[
         stage: 7,
         description: '',
         descriptors: [],
-        sourced: [ID('item:Oak-Trees'), ID('item:Wood-Storage')],
+        sourced: [ID('item:Oak-Trees'), ],
         daisyQuests: [],
         richardTrade: false,
         dailyChecklist: false,
@@ -8086,10 +8126,11 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Plentiful-Timber-Pile')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
+        capacity: 2000,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -8098,7 +8139,7 @@ List<MergeChain> mergeChains=[
         stage: 8,
         description: '',
         descriptors: [],
-        sourced: [ID('item:Oak-Trees'), ID('item:Wood-Storage')],
+        sourced: [ID('item:Oak-Trees'), ],
         daisyQuests: [],
         richardTrade: false,
         dailyChecklist: false,
@@ -8109,10 +8150,10 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Industrial-Log-Pile')],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
-        
-        vanishOnHarvest: false,
+        capacity: 7500,
+
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [],
         format: TileFormat(1, 1),
       ),
       MergeItem(
@@ -8121,7 +8162,7 @@ List<MergeChain> mergeChains=[
         stage: 9,
         description: '',
         descriptors: [],
-        sourced: [ID('item:Oak-Trees'), ID('item:Wood-Storage')],
+        sourced: [ID('item:Oak-Trees'), ],
         daisyQuests: [],
         richardTrade: false,
         dailyChecklist: false,
@@ -8132,16 +8173,17 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [ID('item:Wood')],
+        capacity: 25000,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
-        notes: ['Tap or harvest Oak Trees to get Timber.', 'Can be tapped from Wood Storage.'],
+        notes: [ ],
         format: TileFormat(1, 1),
       ),
     ],
     notes: [
-      'Timber is used to build Wildlife homes, Wood Storage, and some chests.',
-      'Oak Trees can be obtained from puzzle rewards.',
+      'Timber is used to build Wildlife homes, buy Wood Storage and trunks.',
+      'Harvest Oak Trees to get Timber.',
       'Wood Storage can also be tapped for Timber.',
     ],
   ),
@@ -8169,7 +8211,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Available at the Shop.'],
         format: TileFormat(1, 1),
@@ -8192,7 +8234,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Upgrade obtained by merging Handsome Timber Trunk.'],
         format: TileFormat(1, 1),
@@ -8207,6 +8249,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Topiaries'),
     title: 'Topiaries',
     subtitle: '',
+    proChoice: 'gives poplar trees, gem eggs.',
     masterpiece: 16,
     items: [
       MergeItem(
@@ -8227,7 +8270,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Poplar')],
         tapRewards: [ID('item:Sprouting-Poplar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be found in the store, notably in the 25 Gems for 30 days deal.', 'Generates Sprouting Poplar.'],
         format: TileFormat(1, 1),
@@ -8250,7 +8293,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Poplar'), ID('item:Sprouting-Poplar')],
         tapRewards: [ID('item:Sprouting-Poplar'), ID('item:Sprouting-Poplar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates 2 Sprouting Poplars.'],
         format: TileFormat(1, 1),
@@ -8273,7 +8316,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Growing-Poplar')],
         tapRewards: [ID('item:Growing-Poplar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates Growing Poplar.'],
         format: TileFormat(1, 1),
@@ -8296,7 +8339,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Growing-Poplar'), ID('item:Growing-Poplar')],
         tapRewards: [ID('item:Growing-Poplar'), ID('item:Growing-Poplar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates 2 Growing Poplars.'],
         format: TileFormat(1, 1),
@@ -8319,7 +8362,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Young-Poplar')],
         tapRewards: [ID('item:Young-Poplar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates Young Poplar.'],
         format: TileFormat(1, 1),
@@ -8342,7 +8385,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Young-Poplar'), ID('item:Young-Poplar')],
         tapRewards: [ID('item:Young-Poplar'), ID('item:Young-Poplar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Generates 2 Young Poplars.'],
         format: TileFormat(1, 1),
@@ -8365,7 +8408,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8388,9 +8431,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.'],
+        notes: [],
         format: TileFormat(1, 1),
       ),
     ],
@@ -8424,7 +8467,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Available at the Shop.'],
         format: TileFormat(1, 1),
@@ -8447,7 +8490,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Available at the Shop.', 'Upgrade from Sturdy Tradesman’s Trunk.'],
         format: TileFormat(1, 1),
@@ -8482,7 +8525,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, or Wild Flowers.', 'Merging chests is recommended; merging 5 is especially rewarding.'],
         format: TileFormat(1, 1),
@@ -8505,7 +8548,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, or Wild Flowers.'],
         format: TileFormat(1, 1),
@@ -8528,7 +8571,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, or Wild Flowers.'],
         format: TileFormat(1, 1),
@@ -8551,7 +8594,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, or Wild Flowers.'],
         format: TileFormat(1, 1),
@@ -8574,7 +8617,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, or Wild Flowers.'],
         format: TileFormat(1, 1),
@@ -8597,7 +8640,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, or Wild Flowers.'],
         format: TileFormat(1, 1),
@@ -8620,7 +8663,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers'), ID('item:Stars')],
         tapRewards: [ID('item:Coins'), ID('item:Nectar'), ID('item:Wild-Flowers'), ID('item:Stars')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Contents can include Coins, Nectar, Wild Flowers, or Stars.'],
         format: TileFormat(1, 1),
@@ -8635,6 +8678,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Tulips'),
     title: 'Tulips',
     subtitle: '',
+    proChoice: 'Gives booster shards, poplar leaves.',
     masterpiece: 7,
     items: [
       MergeItem(
@@ -8655,7 +8699,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Obtained by merging or harvesting Pebbles, or by tapping Amber Wishing Stars.'],
         format: TileFormat(1, 1),
@@ -8678,7 +8722,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Tapping releases small amounts of Nectar.'],
         format: TileFormat(1, 1),
@@ -8701,7 +8745,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8724,7 +8768,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8747,7 +8791,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8770,7 +8814,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8793,7 +8837,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8816,7 +8860,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8839,7 +8883,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8862,7 +8906,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8886,9 +8930,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Nectar'),ID('item:Ladybug0'),ID('item:MysteryBird0'),],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.', 'Initially gives ladybug eggs and nests and mystery bird eggs when tapped once.', 'Double tapping gives poplar leaves, refined yellow nectar, elegant chests, and dainty brown baskets.', 'Drops nectar and Recycled Boosters from time to time.'],
+        notes: [ 'Initially gives ladybug eggs and nests and mystery bird eggs when tapped once.', 'Double tapping gives poplar leaves, refined yellow nectar, elegant chests, and dainty brown baskets.', 'Drops nectar and Recycled Boosters from time to time.'],
         format: TileFormat(1, 1),
       ),
     ],
@@ -8902,6 +8946,7 @@ List<MergeChain> mergeChains=[
     title: 'Vegetable Patches',
     subtitle: '',
     masterpiece: 10,
+    proChoice: 'Gives mystery mammal eggs/nests.',
     items: [
       MergeItem(
         id: ID('item:Vegetable-Nursery'),
@@ -8921,7 +8966,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Vine')],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Obtained from tapping the Bamboo Nursery or opening Stage 1 Solid Tradesman’s Trunk.'],
         format: TileFormat(1, 1),
@@ -8944,7 +8989,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Vine'), ID('item:Growing-Vine')],
         tapRewards: [ID('item:Vegetables')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Whenever the patches have Vegetables hanging, you can tap and collect them.'],
         format: TileFormat(1, 1),
@@ -8967,7 +9012,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Vine'), ID('item:Growing-Vine')],
         tapRewards: [ID('item:Vegetables')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -8990,7 +9035,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Vine'), ID('item:Growing-Vine')],
         tapRewards: [ID('item:Vegetables')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9013,7 +9058,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Sprouting-Vine'), ID('item:Growing-Vine')],
         tapRewards: [ID('item:Vegetables')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9036,7 +9081,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:MysteryMammal0'),],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Drops Mystery Mammal eggs and nests, among other things.', 'Can occasionally drop more mystery eggs if kept around.'],
         format: TileFormat(1, 1),
@@ -9071,7 +9116,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Obtained by tapping Vegetable Patches when ready.'],
         format: TileFormat(1, 1),
@@ -9094,7 +9139,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9117,7 +9162,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Selling vegetables usually gets more coins than merging or harvesting.'],
         format: TileFormat(1, 1),
@@ -9140,7 +9185,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Selling vegetables usually gets you more coins than merging or harvesting.', 'If you want chests, harvest them.'],
         format: TileFormat(1, 1),
@@ -9155,6 +9200,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Vines'),
     title: 'Vines',
     subtitle: '',
+    proChoice: 'Gives coins, woodpecker eggs.',
     masterpiece: 9,
     items: [
       MergeItem(
@@ -9175,7 +9221,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can grow into Sprouting Vine if left in the Garden.', 'Merging 5 Seedling Vines produces 2 Sprouting Vines.'],
         format: TileFormat(1, 1),
@@ -9198,7 +9244,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Vegetable Patches can spawn Sprouting Vine.'],
         format: TileFormat(1, 1),
@@ -9221,7 +9267,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Vegetable Patches can spawn Growing Vine.'],
         format: TileFormat(1, 1),
@@ -9244,7 +9290,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting Stage 4 and above gives Seedling Vine and Mossy Timber.'],
         format: TileFormat(1, 1),
@@ -9267,7 +9313,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9290,7 +9336,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9313,7 +9359,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9336,7 +9382,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9359,7 +9405,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9382,7 +9428,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9405,9 +9451,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Pots-of-Riches'), ID('item:Woodpecker0')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.', 'Does not light up for additional rewards.', 'Completing it rewards Pots of Riches and Woodpecker Eggs.'],
+        notes: [ 'Does not light up for additional rewards.', 'Completing it rewards Pots of Riches and Woodpecker Eggs.'],
         format: TileFormat(1, 1),
       ),
     ],
@@ -9440,7 +9486,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Puddles')],
         tapRewards: [ID('item:Puddles')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Randomly obtained by merging Mole Hills of stage 4 and higher.', 'Can be tapped for Puddles and also spawns Puddles over time.'],
         format: TileFormat(1, 1),
@@ -9463,7 +9509,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [ID('item:Puddles')],
         tapRewards: [ID('item:Puddles')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Randomly obtained by merging Mole Hills of stage 4 and higher.', 'Can be tapped for Puddles and also spawns Puddles over time.'],
         format: TileFormat(1, 1),
@@ -9479,6 +9525,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Wild-Flowers'),
     title: 'Wild Flowers',
     subtitle: 'Harvest for nectar by dragging wildlife onto them or double tapping.',
+    proChoice: 'Gives orchids, nectar.',
     masterpiece: 2,
     items: [
       MergeItem(
@@ -9499,7 +9546,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Seed stage; does not produce Nectar.'],
         format: TileFormat(1, 1),
@@ -9522,7 +9569,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not produce Nectar.'],
         format: TileFormat(1, 1),
@@ -9545,7 +9592,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Yellow Nectar.'],
         format: TileFormat(1, 1),
@@ -9568,7 +9615,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Yellow Nectar.'],
         format: TileFormat(1, 1),
@@ -9591,7 +9638,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Blue Nectar.'],
         format: TileFormat(1, 1),
@@ -9614,7 +9661,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Blue Nectar.'],
         format: TileFormat(1, 1),
@@ -9637,7 +9684,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Red Nectar.'],
         format: TileFormat(1, 1),
@@ -9661,7 +9708,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Red Nectar.'],
         format: TileFormat(1, 1),
@@ -9684,7 +9731,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Amber Nectar.'],
         format: TileFormat(1, 1),
@@ -9707,7 +9754,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Amber Nectar.'],
         format: TileFormat(1, 1),
@@ -9730,7 +9777,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Orange Nectar.'],
         format: TileFormat(1, 1),
@@ -9753,7 +9800,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Orange Nectar.'],
         format: TileFormat(1, 1),
@@ -9776,7 +9823,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Refined Azure Nectar.'],
         format: TileFormat(1, 1),
@@ -9799,7 +9846,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Refined Azure Nectar.'],
         format: TileFormat(1, 1),
@@ -9822,7 +9869,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Refined Blue Nectar.'],
         format: TileFormat(1, 1),
@@ -9845,7 +9892,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Refined Blue Nectar.'],
         format: TileFormat(1, 2),
@@ -9868,7 +9915,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Refined Orange Nectar.'],
         format: TileFormat(2, 2),
@@ -9891,7 +9938,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Produces Refined Orange Nectar.'],
         format: TileFormat(2, 2),
@@ -9917,7 +9964,7 @@ List<MergeChain> mergeChains=[
           ID('item:Orchid'),ID('item:MysteryInsect0'),
         ],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Cannot be harvested.',],
         format: TileFormat(2, 2),
@@ -9938,7 +9985,7 @@ List<MergeChain> mergeChains=[
         id: ID('item:Fine-Bird-House'),
         name: 'Fine Bird House',
         stage: 1,
-        description: '',
+        description: 'Rests Wildlife in 20 minutes.',
         descriptors: [],
         sourced: [ID('item:Shop-Timber')],
         daisyQuests: [],
@@ -9952,7 +9999,6 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Can be bought with Timber at the Shop.', 'All later stages are only obtained through merging.'],
         format: TileFormat(1, 1),
@@ -9960,8 +10006,8 @@ List<MergeChain> mergeChains=[
       MergeItem(
         id: ID('item:Elegant-Bird-House'),
         name: 'Elegant Bird House',
+        description: 'Rests Wildlife in 17 minutes.',
         stage: 2,
-        description: '',
         descriptors: [],
         sourced: [ID('item:Fine-Bird-House')],
         daisyQuests: [],
@@ -9975,7 +10021,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -9984,7 +10030,7 @@ List<MergeChain> mergeChains=[
         id: ID('item:Exquisite-Bird-House'),
         name: 'Exquisite Bird House',
         stage: 3,
-        description: '',
+        description: 'Rests Wildlife in 15 minutes.',
         descriptors: [],
         sourced: [ID('item:Elegant-Bird-House')],
         daisyQuests: [],
@@ -9998,7 +10044,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10007,7 +10053,7 @@ List<MergeChain> mergeChains=[
         id: ID('item:Delightful-Home'),
         name: 'Delightful Home',
         stage: 4,
-        description: '',
+        description: 'Rests Wildlife in 13 minutes.',
         descriptors: [],
         sourced: [ID('item:Exquisite-Bird-House')],
         daisyQuests: [],
@@ -10021,7 +10067,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10030,7 +10076,7 @@ List<MergeChain> mergeChains=[
         id: ID('item:Marvelous-Home'),
         name: 'Marvelous Home',
         stage: 5,
-        description: '',
+        description: 'Rests Wildlife in 11 minutes.',
         descriptors: [],
         sourced: [ID('item:Delightful-Home')],
         daisyQuests: [],
@@ -10044,7 +10090,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10053,7 +10099,7 @@ List<MergeChain> mergeChains=[
         id: ID('item:Lavish-Home'),
         name: 'Lavish Home',
         stage: 6,
-        description: '',
+        description: 'Rests Wildlife in 9 minutes.',
         descriptors: [],
         sourced: [ID('item:Marvelous-Home')],
         daisyQuests: [],
@@ -10067,7 +10113,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10090,7 +10136,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10113,10 +10159,10 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['More lower-stage homes is better if you have space.'],
-        format: TileFormat(1, 1),
+        notes: [],
+        format: TileFormat(2, 2),
       ),
     ],
     notes: [
@@ -10148,8 +10194,8 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wood-Stash')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Log-Stage-1')],
+        capacity: 5,
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Can be bought with Timber at the Shop.', 'Upgraded by merging storage buildings.'],
         format: TileFormat(1, 1),
@@ -10171,8 +10217,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wood-Shack')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Log-Stage-1')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 20,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10194,8 +10241,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wood-Lean-to')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Cuts-Stage-2')],
+        capacity: 75,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10217,8 +10265,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wood-Shed')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Cuts-Stage-2')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 250,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10240,8 +10289,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wood-Hut')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Cuts-Stage-2')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 800,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10263,8 +10313,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Wood-Cabin')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Pile-Stage-3')],
-        
-        vanishOnHarvest: false,
+
+        capacity: 2500,
+
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10286,8 +10337,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Timber-Cottage')],
         spawnedItems: [],
         tapRewards: [ID('item:Timber-Pile-Stage-3')],
+        capacity: 10000,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Refills in 10 minutes.'],
         format: TileFormat(1, 1),
@@ -10309,8 +10361,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [],
         spawnedItems: [],
         tapRewards: [],
+        capacity: 50000,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: ['Tap loot unknown.'],
         format: TileFormat(1, 1),
@@ -10326,6 +10379,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Yard-Games'),
     title: 'Yard Games',
     subtitle: 'Yard Games keep you happy and in good physique, both physically and mentally.',
+    proChoice: 'Gives tools, gem eggs.',
     masterpiece: 19,
     items: [
       MergeItem(
@@ -10346,7 +10400,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Occasional reward from Friend Gifts.'],
         format: TileFormat(1, 1),
@@ -10369,7 +10423,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10392,7 +10446,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Higher stages can be harvested once.'],
         format: TileFormat(1, 1),
@@ -10415,7 +10469,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10438,7 +10492,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10461,7 +10515,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10484,7 +10538,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10507,7 +10561,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10530,7 +10584,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10553,7 +10607,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvest loot unknown.'],
         format: TileFormat(1, 1),
@@ -10576,7 +10630,7 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Treehouse')],
         spawnedItems: [],
         tapRewards: [],
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10600,9 +10654,9 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Dove0'),ID('item:RosyMaple0'),ID('item:RainbowLeafBeetle0'),ID('item:CrownedHairstreak0'),ID('item:FlyingLemur0'),ID('item:Toucan0'),ID('item:Swan0'),ID('item:Mantis0'),ID('item:Flamingo0'),],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
-        notes: ['Masterpiece.', 'Tap for occasional Egg drops.'],
+        notes: [ 'Tap for occasional Egg drops.'],
         format: TileFormat(1, 1),
       ),
     ],
@@ -10616,6 +10670,7 @@ List<MergeChain> mergeChains=[
     title: 'Zen Gardens',
     subtitle: '',
     masterpiece: 13,
+    proChoice: 'Spawns pink fireflies, gives pebbles.',
     items: [
       MergeItem(
         id: ID('item:Zen-Stones'),
@@ -10635,7 +10690,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
           'Tapping Rocks can produce Zen Stones.',
@@ -10663,7 +10718,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can coin from stage 1 and up.', 'Harvest rewards include Pebbles.'],
         format: TileFormat(1, 1),
@@ -10689,7 +10744,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can coin from stage 1 and up.'],
         format: TileFormat(1, 1),
@@ -10716,7 +10771,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Harvesting can yield Pebbles, Antique Trunks, Treasure Chests, Baskets and Hampers.', 'Higher stages can be harvested.'],
         format: TileFormat(1, 1),
@@ -10744,7 +10799,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can coin from stage 1 and up.'],
         format: TileFormat(1, 1),
@@ -10767,7 +10822,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Coin-producing stage.'],
         format: TileFormat(1, 1),
@@ -10790,7 +10845,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10813,7 +10868,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10835,8 +10890,6 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Serene-Garden')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10859,7 +10912,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10883,10 +10936,10 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Japanese-Firefly'), ID('item:Gold-Bubble')],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
-          'Masterpiece.',
+
           'Produces Japanese Firefly.',
           'After 100 nectar points they leave a bubble full of gold.',
           'The more the merrier.',
@@ -10906,6 +10959,7 @@ List<MergeChain> mergeChains=[
     id: ID('chain:Japanese-Maples'),
     title: 'Japanese Maples',
     subtitle: '',
+    proChoice: 'Gives kokeshi dolls.',
     masterpiece: 24,
     items: [
       MergeItem(
@@ -10926,7 +10980,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Does not sprout, needs to be merged.'],
         format: TileFormat(1, 1),
@@ -10949,7 +11003,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -10971,8 +11025,6 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Young-Maple')],
         spawnedItems: [],
         tapRewards: [],
-        
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [''],
         format: TileFormat(1, 1),
@@ -10995,8 +11047,8 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Autumn-Maple')],
         spawnedItems: [],
         tapRewards: [ID('chain:Kokeshi-Dolls')],
+        tapLimit: 1,
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11015,12 +11067,14 @@ List<MergeChain> mergeChains=[
         gemPrice: null,
         helpfulTips: [
           'Merging up as will get you lesser gifts, discretion advised.'
-        ],harvestRewards: [],
+        ],
+        harvestRewards: [],
         mergingRewards: [ID('item:Flourishing-Maple')],
         spawnedItems: [],
         tapRewards: [ID('chain:Kokeshi-Dolls')],
+        tapLimit: 1,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11043,8 +11097,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Graceful-Maple')],
         spawnedItems: [],
         tapRewards: [ID('chain:Kokeshi-Dolls')],
+        tapLimit: 1,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11067,8 +11122,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Majestic-Japanese-Maple')],
         spawnedItems: [],
         tapRewards: [ID('chain:Kokeshi-Dolls')],
+        tapLimit: 1,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11092,8 +11148,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Lantern-Maple')],
         spawnedItems: [],
         tapRewards: [ID('chain:Kokeshi-Dolls')],
+        tapLimit: 1,
+
         
-        vanishOnHarvest: false,
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11117,8 +11174,9 @@ List<MergeChain> mergeChains=[
         mergingRewards: [ID('item:Tranquil-Garden-Maple')],
         spawnedItems: [],
         tapRewards: [ID('chain:Kokeshi-Dolls')],
+        tapLimit: 1,
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11141,7 +11199,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [
         ],
@@ -11178,7 +11236,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],  
         tapRewards: [ID('item:Booster-Scraps')],
         tapLimit: 1,
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11201,7 +11259,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Booster-Shards')],
         tapLimit: 1,
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11224,7 +11282,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [ID('item:Booster-Box')],
         tapLimit: 1,
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: [],
         format: TileFormat(1, 1),
@@ -11247,7 +11305,7 @@ List<MergeChain> mergeChains=[
         spawnedItems: [],
         tapRewards: [],
         tapLimit: 1,
-        vanishOnHarvest: false,
+        
         vanishAfterSpawn: false,
         notes: ['Can be merged for mystery bird nests and eggs or tapped for 2-3 random eggs.'],
         format: TileFormat(1, 1),
@@ -11257,11 +11315,138 @@ List<MergeChain> mergeChains=[
       'Dolls are obtained as a gift from the Japanese Maple; stages 4+.',
     ],
   ),
+  MergeChain(
+    id: ID('chain:Supply-Crates'),
+    title: 'Supply Crates',
+    subtitle: '',
+    masterpiece: null,
+    items: [
+      MergeItem(
+        id: ID('item:Floral-Supply-Crate'),
+        name: 'Floral Supply Crate',
+        stage: 1,
+        description: 'Packed full of Wild Flowers',
+        descriptors: [],
+        sourced: [ID('source:token-shop')],
+        daisyQuests: [],
+        richardTrade: false,
+        dailyChecklist: false,
+        sellValue: null,
+        gemPrice: null,
+        helpfulTips: [],
+        harvestRewards: [],
+        mergingRewards: [],
+        spawnedItems: [],
+        tapRewards: [ID('chain:Wild-Flowers')],
+        tapLimit: null,
+        vanishAfterSpawn: false,
+        notes: [],
+        format: TileFormat(2, 2),
+      ),
+      MergeItem(
+        id: ID('item:Poplar-Supply-Crate'),
+        name: 'Poplar Supply Crate',
+        stage: 2,
+        description: 'Packed full of Poplar Trees',
+        descriptors: [],
+        sourced: [ID('source:token-shop')],
+        daisyQuests: [],
+        richardTrade: false,
+        dailyChecklist: false,
+        sellValue: null,
+        gemPrice: null,
+        helpfulTips: [],
+        harvestRewards: [],
+        mergingRewards: [],
+        spawnedItems: [],
+        tapRewards: [ID('chain:Poplar-Trees')],
+        tapLimit: null,
+        vanishAfterSpawn: false,
+        notes: [],
+        format: TileFormat(2, 2),
+      ),
+      MergeItem(
+        id: ID('item:Tropical-Supply-Crate'),
+        name: 'Tropical Supply Crate',
+        stage: 3,
+        description: 'Packed full of Fruit Trees',
+        descriptors: [],
+        sourced: [ID('source:token-shop'),ID('event:maze')],
+        daisyQuests: [],
+        richardTrade: false,
+        dailyChecklist: false,
+        sellValue: null,
+        gemPrice: null,
+        helpfulTips: [],
+        harvestRewards: [],
+        mergingRewards: [],
+        spawnedItems: [],
+        tapRewards: [ID('chain:Fruit-Trees')],
+        tapLimit: null,
+        vanishAfterSpawn: false,
+        notes: [],
+        format: TileFormat(2, 2),
+      ),
+      MergeItem(
+        id: ID('item:Solid-Supply-Crate'),
+        name: 'Solid Supply Crate',
+        stage: 4,
+        description: 'Packed full of Oak Trees',
+        descriptors: [],
+        sourced: [ID('source:token-shop')],
+        daisyQuests: [],
+        richardTrade: false,
+        dailyChecklist: false,
+        sellValue: null,
+        gemPrice: null,
+        helpfulTips: [],
+        harvestRewards: [],
+        mergingRewards: [],
+        spawnedItems: [],
+        tapRewards: [ID('chain:Oak-Trees')],
+        tapLimit: null,
+        harvestLimit: null,
+        vanishAfterSpawn: false,
+        notes: [],
+        format: TileFormat(2, 2),
+      ),
+      MergeItem(
+        id: ID('item:Fungi-Supply-Crate'),
+        name: 'Fungi Supply Crate',
+        stage: 5,
+        description: 'Packed full of Mushrooms',
+        descriptors: [],
+        sourced: [ID('source:token-shop')],
+        daisyQuests: [],
+        richardTrade: false,
+        dailyChecklist: false,
+        sellValue: null,
+        gemPrice: null,
+        helpfulTips: [],
+        harvestRewards: [],
+        mergingRewards: [],
+        spawnedItems: [],
+        tapRewards: [ID('chain:Mushrooms')],
+        tapLimit: null,
+        harvestLimit: null,
+        vanishAfterSpawn: false,
+        notes: [],
+        format: TileFormat(2, 2),
+      ),
+    ],
+    notes: [],
+  ),
 ];
 
-List<Map<String,dynamic>> chainsForCalc= mergeChains.map((e) => {
-  'name':e.title,'id':e.id.value,'stages':e.items.length,'masterpiece':e.masterpiece,
-},).toList()..removeWhere((element) => element['id']=='chain:Garden-Gnomes',);
+List<Map<String,dynamic>> chainsForCalc= mergeChains.map((e) => mapChainToCalc(e),).toList()..removeWhere((element) => element['id']=='chain:Garden-Gnomes',);
+
+List<Map<String,dynamic>> chainsForCapacity= mergeChains.where((element) => element.items.indexWhere((e) => e.capacity!=null,)!=-1).map((e) => mapChainToCalc(e),).toList();
+
+Map<String, Object?> mapChainToCalc(MergeChain e) {
+  return {
+'name':e.title,'id':e.id.value,'stages':e.items.length,'masterpiece':e.masterpiece,
+};
+}
 
 
 Map<String,List<Map<String,dynamic>>> chainItems= {

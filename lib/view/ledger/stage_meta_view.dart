@@ -1,8 +1,6 @@
-import 'dart:math';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:mergewarden/utils/colors.dart';
-import 'package:mergewarden/utils/constants.dart';
 import 'package:mergewarden/utils/extension.dart';
 import 'package:mergewarden/utils/mg_models.dart';
 import 'package:mergewarden/view/components/stat_card.dart';
@@ -319,7 +317,7 @@ class LargeStageImage extends StatelessWidget {
       alignment: AlignmentGeometry.center,
       child: Stack(
         children: [
-          StageItemImage(heightValue: context.screenSize.shortestSide*0.3, assetName: 'Stage_${itemData.stage}_-_${itemData.name.replaceAll(' ', '_')}'),
+          StageItemImage(heightValue: context.screenSize.shortestSide*0.3, assetName: 'items/Stage_${itemData.stage}_-_${itemData.name.replaceAll(' ', '_')}'),
           Positioned(
             top: 8,
             left: 8,
@@ -351,8 +349,8 @@ class QuotedDescription extends StatelessWidget {
         Card(
           color: Colors.white,
           // margin: EdgeInsets.all(8),
-          child: Container(
-            width: max(kDesktopBreak/2,context.screenSize.width*0.5),
+          child: Padding(
+            // width: max(kDesktopBreak/2,context.screenSize.width*0.5),
             padding: const EdgeInsets.all(12),
             child:  AutoSizeText(
              text,

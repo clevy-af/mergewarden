@@ -86,6 +86,14 @@ calculate storage of items, capacities etc.
                   const Text("Ledger of the Keeper", style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4A5D4A))),
                   const SizedBox(height: 20),
                   _buildLogEntry(
+                    date: "Dec 2026",
+                    version: "v1.8.7",
+                    title: "Contributions & Error Reporting",
+                    description: "Added dual catalog contribution options and flexible bug reporting, among other bug fixes and UI tweaks.",
+                    icon: Icons.data_array_outlined,
+                    color: Colors.yellow,
+                  ),const SizedBox(height: 20),
+                  _buildLogEntry(
                     date: "Nov 2026",
                     version: "v1.8.3",
                     title: "New Chains & More!",
