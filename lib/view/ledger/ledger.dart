@@ -69,8 +69,9 @@ class _ExplainerContent extends StatelessWidget {
 
 // --- MAIN PAGE ---
 class LedgerGridView extends StatefulWidget {
-  const LedgerGridView({super.key, required this.onTapCard});
+  const LedgerGridView({super.key, required this.onTapCard, this.activeAlpha});
   final Function(MergeChain) onTapCard;
+  final String? activeAlpha;
 
   @override
   State<LedgerGridView> createState() => _LedgerGridViewState();
@@ -79,7 +80,7 @@ class LedgerGridView extends StatefulWidget {
 class _LedgerGridViewState extends State<LedgerGridView> {
   late String _activeAlpha;
 
-  final List<String> _alphabet = ["All","Saved","Masterpiece"]+getAvailableAlphabets();
+  final List<String> _alphabets = ["All","Saved","Masterpiece"]+getAvailableAlphabets();
   List<MergeChain> filteredList=[];
 
 
@@ -112,7 +113,7 @@ class _LedgerGridViewState extends State<LedgerGridView> {
 
   @override
   void initState() {
-    _activeAlpha=_alphabet.first;
+    _activeAlpha=widget.activeAlpha!=null?_alphabets.firstWhere((element) => element==widget.activeAlpha,orElse: () => _alphabets.first,): _alphabets.first;
     filteredList=mergeChains..sort((a, b) => a.title.toString().compareTo(b.title),);
     super.initState();
   }
@@ -125,9 +126,9 @@ class _LedgerGridViewState extends State<LedgerGridView> {
         shrinkWrap: true,
         padding: EdgeInsets.all(8),
         scrollDirection: Axis.horizontal,
-        itemCount: _alphabet.length,
+        itemCount: _alphabets.length,
         itemBuilder: (context, index) {
-          final char= _alphabet[index];
+          final char= _alphabets[index];
           bool isSelected = _activeAlpha == char;
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 3.0),
@@ -231,8 +232,9 @@ class _LedgerGridViewState extends State<LedgerGridView> {
                   ),
                   const SizedBox(height: 3),
                   if(chain.proChoice!=null)
-                    Text("${chain.proChoice}",
-                        style: hintStyle
+                    AutoSizeText("${chain.proChoice}",
+                        style: hintStyle,
+                      maxLines: 3,
                     ),
                   const SizedBox(height: 3),
                     Row(
@@ -270,8 +272,6 @@ class _LedgerGridViewState extends State<LedgerGridView> {
 
                       ],
                     ),
-                  const SizedBox(height: 3),
-
                 ],
               ),
             )

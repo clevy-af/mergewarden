@@ -10,6 +10,6 @@ class HiveProvider {
 
   void putGoal(GoalData data) =>goals.put(data.uid,data.toJson());
   dynamic getGoalBreak(String id) =>goals.get(id)['inventory'];
-  void putBreakDown(List<Breakup> data) =>session.put(sBreakdownKey,data.map((e) => e.toJson(),).toList());
+  Future<void> putBreakDown(List<Breakup> data) async =>await session.put(sBreakdownKey,data.map((e) => e.toJson(),).toList());
   List<Breakup> getBreakDown() =>(session.get(sBreakdownKey) as List?)?.map((e) => Breakup.fromJson(e),).toList()??[];
 }

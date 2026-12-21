@@ -17,6 +17,7 @@ class MergeItem {
   final int? puzzleCoins;
   final int? capacity;
   final int? spawnCount;
+  ///0- no limit. null- undefined.
   final int? harvestLimit;
   final int? tapLimit;
   final int? upgradeValue;
@@ -37,28 +38,52 @@ class MergeItem {
   final List<ID> daisyQuests;
   final bool richardTrade;
   final bool vanishAfterSpawn;
+  final bool vanishAfterHarvest;
+  final bool vanishAfterTap;
   final bool dailyChecklist;
   final TileFormat format;
 
   MergeItem({
     required this.name, required this.stage, required this.description,
-    required this.descriptors, required this.sourced, required this.daisyQuests,
+     this.descriptors=const[], required this.sourced, required this.daisyQuests,
     required this.richardTrade, required this.dailyChecklist, required this.sellValue,
-    required this.gemPrice, required this.helpfulTips, required this.harvestRewards,
-    this.mergingRewards=const[], required this.spawnedItems, required this.tapRewards,
+    required this.gemPrice, this.helpfulTips=const[],  this.harvestRewards=const[],
+    this.mergingRewards=const[],  this.spawnedItems=const[], this.tapRewards=const[],
      this.upgradeValue,  this.capacity,
     this.spawnCount, this.harvestLimit,  required this.notes,
-    this.tapLimit, required this.vanishAfterSpawn, required this.format, this.growingTime, this.growsInto, required this.id, this.globeValue, this.puzzleCoins,  this.goodFor,
+    this.tapLimit,  this.vanishAfterSpawn=false, required this.format,
+    this.growingTime, this.growsInto, required this.id, this.globeValue,
+    this.puzzleCoins,  this.goodFor,  this.vanishAfterTap=false,
+    this.vanishAfterHarvest=false,
   });
 
-  bool get isHarvestable =>harvestRewards.isNotEmpty;
+  bool get isHarvestable =>harvestRewards.isNotEmpty ;
   bool get needsSpace =>spawnedItems.isNotEmpty;
   bool get tappable =>tapRewards.isNotEmpty;
   bool get sellable =>sellValue!=null;
   List<ID> get rewards =>spawnedItems+tapRewards+harvestRewards+mergingRewards;
+  List<ID> get eggRewards {
+    List<ID> ids=[];
 
-  Map<String, dynamic> toJson() {
-    return {
+      for(ID y in tapRewards){
+        if(y.value.contains('0') && !ids.contains(y)) {
+          ids.add(y);
+        }
+      }
+      for(ID y in harvestRewards){
+        if(y.value.contains('0') && !ids.contains(y)) {
+          ids.add(y);
+        }
+      }
+      for(ID y in mergingRewards){
+        if(y.value.contains('0') && !ids.contains(y)) {
+          ids.add(y);
+        }
+      }
+
+    return ids;
+  }
+  Map<String, dynamic> toJson() => {
       "name": name,
       "stage": stage,
       "sellValue": sellValue,
@@ -75,24 +100,24 @@ class MergeItem {
       "id": id.value,
       "growsInto": growsInto,
       "description": description,
-      "descriptors": (descriptors.map((e) => e.index,)),
-      "helpfulTips": (helpfulTips),
-      "notes": (notes),
-      "sourced": (sourced),
-      "mergingRewards": (mergingRewards),
-      "spawnedItems": (spawnedItems),
-      "tapRewards": (tapRewards),
-      "harvestRewards": (harvestRewards),
-      "daisyQuests": (daisyQuests),
+      "descriptors": descriptors.map((e) => e.index,),
+      "helpfulTips": helpfulTips,
+      "notes": notes,
+      "sourced": sourced,
+      "mergingRewards": mergingRewards,
+      "spawnedItems": spawnedItems,
+      "tapRewards": tapRewards,
+      "harvestRewards": harvestRewards,
+      "daisyQuests": daisyQuests,
       "richardTrade": richardTrade,
       "vanishAfterSpawn": vanishAfterSpawn,
+      "vanishAfterHarvest": vanishAfterHarvest,
+      "vanishAfterTap": vanishAfterTap,
       "dailyChecklist": dailyChecklist,
       "format": format.toJson(),
     };
-  }
 
-  factory MergeItem.fromJson(Map<String, dynamic> json) {
-    return MergeItem(name: json["name"],
+  factory MergeItem.fromJson(Map<String, dynamic> json) => MergeItem(name: json["name"],
       stage: int.parse(json["stage"]),
       sellValue: int.tryParse(json["sellValue"]),
       gemPrice: int.tryParse(json["gemPrice"]),
@@ -120,8 +145,8 @@ class MergeItem {
       goodFor: json["goodFor"],
       vanishAfterSpawn: json["vanishAfterSpawn"],
       dailyChecklist: json["dailyChecklist"],
-      format: TileFormat.fromJson(json["format"]),);
-  }
+      format: TileFormat.fromJson(json["format"]),
+      vanishAfterTap: json["vanishAfterTap"], vanishAfterHarvest: json["vanishAfterHarvest"],);
 
   @override
   String toString() => toJson().toString();

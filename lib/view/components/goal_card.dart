@@ -428,26 +428,30 @@ class GoalLevelCard extends StatelessWidget {
           ],
         ),
         Spacer(),
-
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             _rowStat(isWildlife?'':'Stage $level', title,true),
             SizedBox(height: 10,),
-            _buildRequirementStats(),
+            Row(
+              children: [
+                _buildRequirementStats(),
+
+                if(progress>=100)
+                  Container(
+                    width: 48, height: 48,
+                    decoration: BoxDecoration(
+                      color: Color(0xFF5E7356),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child:  const Icon(Icons.check,color: Colors.white,),
+                  )
+                else ProgressCircle(progress: progress),
+              ],
+            )
           ],
         ),
         Spacer(),
-        if(progress>=100)
-          Container(
-            width: 48, height: 48,
-            decoration: BoxDecoration(
-              color: Color(0xFF5E7356),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child:  const Icon(Icons.check,color: Colors.white,),
-          )
-        else ProgressCircle(progress: progress),
       ],
     );
     return Semantics(

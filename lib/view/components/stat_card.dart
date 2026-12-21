@@ -11,6 +11,7 @@ import 'package:mergewarden/utils/colors.dart';
 import 'package:mergewarden/utils/constants.dart';
 import 'package:mergewarden/utils/extension.dart';
 import 'package:mergewarden/utils/hive_provider.dart';
+import 'package:mergewarden/utils/mg_models.dart';
 import 'package:mergewarden/utils/strings.dart';
 import 'package:mergewarden/view/components/info_button.dart';
 import 'package:mergewarden/view/home.dart';
@@ -26,6 +27,15 @@ class CalculateMe{
     required this.count, required this.potion,
   });
 }
+class Capacitor{
+  final String chain;
+  final List<Breakup> stages;
+  final bool merge5;
+  Capacitor({ required this.chain,
+    required this.merge5, required this.stages,
+  });
+}
+
 class CentralStatsCard extends StatefulWidget {
   const CentralStatsCard({super.key, this.data, });
   final CalculateMe? data;
@@ -36,11 +46,14 @@ class CentralStatsCard extends StatefulWidget {
 
 class _CentralStatsCardState extends State<CentralStatsCard> {
   TargetItem? targetItem;
+  Capacitor? capacityItem;
   TextEditingController chainController = TextEditingController();
   TextEditingController countController=TextEditingController();
   TextEditingController stageController=TextEditingController();
   TextEditingController potionController=TextEditingController();
   Map<int, int> tempInventory={};
+
+
 
   @override
   void initState() {
@@ -60,6 +73,44 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
     stageController.dispose();
     potionController.dispose();
     super.dispose();
+  }
+  Future<void> calculateCapacity() async {
+
+    var merge5Only = HiveProvider.appBox.get('merge5Checkbox')??false;
+    String? chainId=HiveProvider.appBox.get('chain');
+    if(chainId==null)  {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not find chain of this ID.')));
+      return;
+    }
+    int index=mergeChains.indexWhere((element) => element.id.value==chainId,);
+    if(index==-1)  {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not find chain of this ID.')));
+      return;
+    }
+      if(tempInventory.isEmpty)  {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in stage details mandatory.')));
+        return;
+    }
+    MergeChain data=mergeChains[index];
+      // print(tempInventory);
+      Iterable<MergeItem> iterable=data.items.where((element) =>tempInventory.keys.contains(element.stage) ,);
+      Map capacityMapped={};
+      for(MergeItem e in iterable) {
+       capacityMapped.putIfAbsent(e.stage,() => e.capacity,);
+      }
+
+      // print(capacityMapped);
+    List<Breakup> capacityBreakdown = MergeCalculator.getCapacityBreakdown(tempInventory,capacityMapped);
+      int total=0;
+      for(var item in capacityBreakdown){
+        total+= item.count*item.potions;
+      }
+      if(['chain:Wood-Storage','chain:Coin-Storage'].contains(chainId)) {total+=100;}
+    setState(() {
+      capacityItem=Capacitor(chain: chainId, merge5: merge5Only, stages: capacityBreakdown);
+      targetItem=TargetItem(merge5: false, has0: false, count:total, stage: 0, isWildlife: false,chainId: chainId);
+    });
+    await HiveProvider().putBreakDown(capacityBreakdown);
   }
 
   @override
@@ -88,7 +139,13 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                               stageController.clear();
                               countController.clear();
                               chainController.clear();
-                            },
+
+                              setState(() {
+                              targetItem=null;
+                              capacityItem=null;
+                              tempInventory={};
+                              });
+                              },
                             label: Text('Items')
                         );
                       }
@@ -109,31 +166,41 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                             stageController.clear();
                             countController.clear();
                             chainController.clear();
+                            setState(() {
+                              targetItem=null;
+                              capacityItem=null;
+                              tempInventory={};
+                            });
                             },
                         );
                       }
                   ),
                 ),
-                // Padding(
-                //   padding: const EdgeInsets.all(8.0),
-                //   child:ValueListenableBuilder(
-                //       valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
-                //       builder: (context,data,_) {
-                //         return ActionChip(
-                //           tooltip: 'Capacity Calculator',
-                //           label: Text('Capacity'),
-                //           side: data.get('type')=='capacity'?BorderSide(color: cCard,width: 2):null,
-                //           onPressed: () async {
-                //             await  HiveProvider.appBox.put('type', 'capacity');
-                //             HiveProvider.session.delete(sBreakdownKey);
-                //             stageController.clear();
-                //             countController.clear();
-                //             chainController.clear();
-                //             },
-                //         );
-                //       }
-                //   ),
-                // ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child:ValueListenableBuilder(
+                      valueListenable: HiveProvider.appBox.listenable(keys: ['type']),
+                      builder: (context,data,_) {
+                        return ActionChip(
+                          tooltip: 'Capacity Calculator',
+                          label: Text('Capacity'),
+                          side: data.get('type')=='capacity'?BorderSide(color: cCard,width: 2):null,
+                          onPressed: () async {
+                            await  HiveProvider.appBox.put('type', 'capacity');
+                            HiveProvider.session.delete(sBreakdownKey);
+                            stageController.clear();
+                            countController.clear();
+                            chainController.clear();
+                            setState(() {
+                              targetItem=null;
+                              capacityItem=null;
+                              tempInventory={};
+                            });
+                            },
+                        );
+                      }
+                  ),
+                ),
               ],
             ),
           ),
@@ -342,7 +409,8 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                       maxCount: data.get('chain')==null?null:Map.fromEntries(List.generate(chainsForCapacity.firstWhere((element) => element['id']==data.get('chain'),)['stages'],(index) => MapEntry(index, 0),)),
                         isWildlife: false,
                         addInventory: (p0) {
-                          setState(() => tempInventory[p0] = 1);
+                          tempInventory.putIfAbsent(p0,() =>  1);
+                          setState(() {});
                         },
                     ),
                     if(!isCapacity)
@@ -438,25 +506,14 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                     Semantics(
                       label: 'Merge Gardens Calculation Button',
                       child: TextButton(
-                          onPressed: () {
+                          onPressed: isCapacity?calculateCapacity:() async {
                             String? targetName;
                             if(stageController.text.isEmpty||countController.text.isEmpty) {
                               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in target details mandatory.')));
                               return;
                             }
                             var merge5Only = HiveProvider.appBox.get('merge5Checkbox')??false;
-                            
-                            if(isCapacity){
-                              if(chainController.text.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in chain mandatory.')));
-                                return;
-                              }
-                              if(tempInventory.isEmpty)  {
-                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filling in stage details mandatory.')));
-                                return;
-                              }
-                              
-                            }
+
                             int? stageCount,stageLevel;
                             stageCount=int.tryParse(countController.text);
                             stageLevel=int.tryParse(stageController.text);
@@ -493,7 +550,7 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                                 stage: stageNumber
                             );
                           });
-                            HiveProvider().putBreakDown(isWildlife?MergeCalculator.calculateWildlife(targetItem!.stage, targetItem!.count,merge5Only):
+                            await HiveProvider().putBreakDown(isWildlife?MergeCalculator.calculateWildlife(targetItem!.stage, targetItem!.count,merge5Only):
                             MergeCalculator.getFullBreakdown(targetItem!.stage, targetItem!.count,int.tryParse(potionController.text)??0,HiveProvider.appBox.get('chain0'),merge5Only)
                             );
                           },
@@ -508,35 +565,35 @@ class _CentralStatsCardState extends State<CentralStatsCard> {
                   ],
                 );
               }
-            ):
-            TargetPage(
+            ): TargetPage(
+               isMerge: HiveProvider.appBox.get('type')!='capacity',
               targetItem: targetItem,
                 onReset: () {
               setState(() {
                 targetItem=null;
                 HiveProvider.appBox.delete('chain');
-                stageController.clear();
-                countController.clear();
-                potionController.clear();
+                HiveProvider.appBox.delete('chain0');
+                capacityItem=null;
+                tempInventory={};
                 HiveProvider.session.delete(sBreakdownKey);
               });
             },
-              onGoalSet: () {
+              onGoalSet: HiveProvider.appBox.get('type')!='capacity'?() {
                 List<Inventory> inventories=[];
                 for(int i=1;i<HiveProvider.session.get(sBreakdownKey).length;i++)
-                  {
-                    inventories.add(Inventory.fromJson(HiveProvider.session.get(sBreakdownKey)[i]));
-                  }
+                {
+                  inventories.add(Inventory.fromJson(HiveProvider.session.get(sBreakdownKey)[i]));
+                }
                 HiveProvider().putGoal(
                     GoalData(
-                      uid: DateTime.now().millisecondsSinceEpoch.toString(),
-                      potions: int.tryParse(potionController.text)??0,
-                      createdAt: DateTime.now().millisecondsSinceEpoch,
+                        uid: DateTime.now().millisecondsSinceEpoch.toString(),
+                        potions: int.tryParse(potionController.text)??0,
+                        createdAt: DateTime.now().millisecondsSinceEpoch,
                         targetItem: targetItem!,
                         inventory: inventories
                     )
                 );
-              },
+              }:null,
             ),
           ),
         ),
@@ -686,17 +743,18 @@ class LineIndicator extends StatelessWidget {
 
 
 class TargetPage extends StatelessWidget {
-  const TargetPage({super.key,  this.targetItem, required this.onReset, required this.onGoalSet});
+  const TargetPage({super.key,  this.targetItem, required this.onReset, this.onGoalSet, this.isMerge=true});
   final TargetItem? targetItem;
+  final bool isMerge;
   final VoidCallback onReset;
-  final VoidCallback onGoalSet;
+  final VoidCallback? onGoalSet;
 
   @override
   Widget build(BuildContext context) {
     Widget buttonsList= Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Tooltip(
+        if(onGoalSet!=null)Tooltip(
           message: 'Add As Goal for tracking progress',
           child: TextButton(
 
@@ -723,7 +781,7 @@ class TargetPage extends StatelessWidget {
             Spacer(),
             Semantics(
               label: 'Merge Gardens Calculation Header',
-              child: Text('Merge Breakdown',
+              child: Text('${isMerge?'Merge':'Capacity'} Breakdown',
                 style:  TextStyle(fontSize:context.isDesktop?20:15,
                     fontWeight: FontWeight.bold),),
             ),
@@ -735,7 +793,38 @@ class TargetPage extends StatelessWidget {
         if(context.screenSize.width<kDesktopBreak)
           SizedBox(height: 8,),
         if(context.screenSize.width<kDesktopBreak)
-          buttonsList
+          buttonsList,
+        if(!isMerge)
+        SizedBox(height: 8,),
+        if(!isMerge)
+        Semantics(
+          label: 'Merge Gardens Calculation Result',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('Total Value :',
+                style:  TextStyle(
+                    fontWeight: FontWeight.bold),),
+              Card(
+                color: cRed.withAlpha(200),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text('${targetItem?.count}',
+                    style:  TextStyle(
+                        fontWeight: FontWeight.bold),),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if(!isMerge&&['chain:Wood-Storage','chain:Coin-Storage'].contains(targetItem!.chainId))
+        SizedBox(height: 8,),
+        if(!isMerge &&['chain:Wood-Storage','chain:Coin-Storage'].contains(targetItem!.chainId))
+        Semantics(
+          label: 'Merge Gardens Calculation Result Bonus',
+          child: Text('You get starter bonus of 100 capacity, which is accounted for in total.'),
+        ),
       ],
     );
   }
@@ -836,8 +925,9 @@ class LevelCard extends StatelessWidget {
   final int count;
   final int potions;
   final bool isWildlife;
+  final bool isCapacity;
   final String? chainId;
-  const LevelCard({super.key, required this.level, this.chainId, this.count=0, this.isWildlife=false, this.potions=0});
+  const LevelCard({super.key, required this.level, this.chainId, this.count=0, this.isWildlife=false, this.potions=0, required this.isCapacity});
 
   @override
   Widget build(BuildContext context) {
@@ -885,19 +975,31 @@ class LevelCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: FittedBox(child: Text(title, style: stageStyle,maxLines: 1,)),
                 ),
-                Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                      margin: showStage?null:const EdgeInsets.symmetric(vertical: 8),
-                      decoration: BoxDecoration(
-                        color: cCard,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(formattedNumber.toString(), style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white)),
-                    ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                          margin: showStage?null:const EdgeInsets.symmetric(vertical: 8),
+                          decoration: BoxDecoration(
+                            color: cCard,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(formattedNumber, style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white)),
+                        ),
+                    if(isCapacity)
+                    Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                          margin: showStage?null:const EdgeInsets.symmetric(vertical: 8),
+                          child: Text('= ${potions*count}', style: TextStyle(fontWeight: FontWeight.bold)),
+                        ),
+                  ],
+                ),
               ],
             ),
           ),
-          if(potions>0)
+          if(!isCapacity&&potions>0)
             Padding(
               padding: EdgeInsetsGeometry.all(5),
               child: Stack(

@@ -241,12 +241,12 @@ class _ChroniclesPageState extends State {
               // });},
               //   icon: Icon(_isInfoOn?Icons.info_rounded:Icons.info_outline, color: _isInfoOn?cRed:Colors.black87, size: 22),
               // ),
-              // if(!_isExporting)
-              // IconButton(onPressed: (){setState(() {
-              //   _isEggOn=!_isEggOn;
-              // });},
-              //   icon: Icon(_isInfoOn?Icons.egg_rounded:Icons.egg_outlined, color: _isEggOn?cRed:Colors.black87, size: 22),
-              // ),
+              if(!_isExporting)
+              IconButton(onPressed: (){setState(() {
+                _isEggOn=!_isEggOn;
+              });},
+                icon: Icon(_isInfoOn?Icons.egg_rounded:Icons.egg_outlined, color: _isEggOn?cRed:Colors.black87, size: 22),
+              ),
 
             ],
           ),
@@ -549,14 +549,14 @@ class _ChroniclesPageState extends State {
               ),
             ),
 
-            if(chain.produceEggs.isNotEmpty &&_isEggOn)
+            if(item.eggRewards.isNotEmpty &&_isEggOn)
               Align(
                 alignment: AlignmentGeometry.topRight,
                 child: Wrap(
-                  children: List.generate(chain.eggRewards.length,
+                  children: List.generate(item.eggRewards.length,
                         (index) => StageItemImage(
                           heightValue:30,
-                            assetName: 'wildlife/${chain.eggRewards.elementAt(index).value.split(':').last}'
+                            assetName: 'wildlife/${item.eggRewards.elementAt(index).value.split(':').last}'
                         ).image(),),
                 ),
               ),

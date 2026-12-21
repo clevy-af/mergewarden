@@ -8,7 +8,8 @@ import 'package:mergewarden/view/ledger/stage_meta_view.dart';
 
 
 class SandwichStack extends StatefulWidget {
-  const SandwichStack({super.key});
+  const SandwichStack({super.key, this.filter});
+  final String? filter;
 
   @override
   State<SandwichStack> createState() => _SandwichStackState();
@@ -110,6 +111,7 @@ class _SandwichStackState extends State<SandwichStack> with TickerProviderStateM
             children: [
               // LAYER A: Always visible as base
               LedgerGridView(
+                activeAlpha:widget.filter!=null?widget.filter![0].toUpperCase()+widget.filter!.substring(1).toLowerCase():null,
                 onTapCard: (chain) => _navigateToB(chain),
               ),
 

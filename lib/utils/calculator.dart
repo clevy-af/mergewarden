@@ -53,6 +53,13 @@ class MergeCalculator {
     return breakdown;
 
 }
+  static List<Breakup> getCapacityBreakdown(Map inventory,Map power) {
+    List<Breakup> breakdown = [];
+    inventory.forEach((key, value) {
+      breakdown.add(Breakup(stage: key,potions: power[key],count: value,));
+    },);
+    return breakdown;
+}
 
   static List<Breakup> getFullBreakdownAdjusted(
       int targetLevel,

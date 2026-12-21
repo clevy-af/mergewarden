@@ -30,6 +30,7 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> {
   late Destinations _selectedPage;
+  String? filter;
 
   late BuildContext scaffoldContext;
 
@@ -55,7 +56,21 @@ class _DashboardState extends State<Dashboard> {
   @override
   void initState() {
     int index= HiveProvider.appBox.get('homepage')??0;
-    _selectedPage = ![null,"/"].contains(widget.page)?Destinations.values.firstWhere((e)=>e.name==widget.page):Destinations.values.elementAt(index);
+    if(![null,"/"].contains(widget.page)){
+
+      if(widget.page!.contains('?')==true) {
+        Uri? uri= Uri.tryParse(widget.page!);
+        final params=uri?.queryParameters;
+        filter=params?['filter'];
+        print(filter);
+      }
+
+      _selectedPage=Destinations.values.firstWhere((e)=>e.name==widget.page?.split('?').first,orElse: () => Destinations.calculator,);
+
+    }
+    else {
+      _selectedPage = Destinations.values.elementAt(index);
+    }
     super.initState();
   }
 
@@ -106,7 +121,7 @@ class _DashboardState extends State<Dashboard> {
                           child: [
                             CalculatorScreen(),
                             GoalScreenView(),
-                            SandwichStack(),
+                            SandwichStack(filter: filter,),
                             ChroniclesPage(),
                             // LedgerPage(),
                           ][_selectedPage.index],

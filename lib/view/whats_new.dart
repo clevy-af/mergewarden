@@ -87,6 +87,13 @@ calculate storage of items, capacities etc.
                   const SizedBox(height: 20),
                   _buildLogEntry(
                     date: "Dec 2026",
+                    version: "v1.9.0",
+                    title: "Capacity & Hotfix",
+                    description: "Added capacity option in calculator, select all stages(with count) and see what your limit is without filling it up! Also applies to items with resource value like nectar, gems etc. Facebook gardeners ran into url issue which has now been fixed.",
+                    icon: Icons.bug_report,
+                    color: Colors.red,
+                  ),const SizedBox(height: 20),_buildLogEntry(
+                    date: "Dec 2026",
                     version: "v1.8.7",
                     title: "Contributions & Error Reporting",
                     description: "Added dual catalog contribution options and flexible bug reporting, among other bug fixes and UI tweaks.",

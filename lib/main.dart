@@ -14,28 +14,64 @@ import 'package:web/web.dart' as web;
 
 
 void main() async{
-  runZonedGuarded(() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    await Hive.initFlutter();
-    HiveProvider.appBox=await Hive.openBox('app');
-    HiveProvider.goals=await Hive.openBox('goals');
-    HiveProvider.session=await Hive.openBox('session');
-    await HiveProvider.session.clear();
-    await HiveProvider.appBox.put('type', 'items');
-    usePathUrlStrategy();
-    // throw Exception('testing failure');
-    runApp(const MyApp());
-  }, (error, stackTrace) {
-    // Catches uncaught async errors outside Flutter's widget tree
-    debugPrint('Uncaught zone error: $error\n$stackTrace');
 
-    runApp(
-      _StartupErrorApp(
-        errorMessage: error.toString(),
-        stackTrace: stackTrace.toString(),
-      ),
-    );
-  });
+    runZonedGuarded(() async {
+      WidgetsFlutterBinding.ensureInitialized();
+      usePathUrlStrategy();
+      // 1. Runtime widget errors: show a small inline fallback box, NOT a full MaterialApp
+      ErrorWidget.builder = (FlutterErrorDetails details) {
+        var data = 'Error:\n${details.exceptionAsString()}\n\n'
+                  'Library: ${details.library}\n'
+                  'Context: ${details.context}\n\n'
+                  '${details.stack?.toString() ?? ""}';
+        return Material(
+          color: cRed,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(color: cCreme),
+          ),
+          child: Container(
+            height: 200,
+            alignment: AlignmentGeometry.center,
+            width: 200,margin: const EdgeInsets.all(8.0),
+            child: SingleChildScrollView(
+              child: SelectableText(
+                data,
+                onTap: () => Clipboard.setData(ClipboardData(text: data)),
+                style: const TextStyle(
+                  color: cFillBackground,
+                  fontSize: 12,
+                  fontFamily: 'monospace',
+                ),
+              ),
+            ),
+          ),
+        );
+      };
+
+      // 2. Startup errors: ONLY triggers if _initializeApp() throws before runApp()
+      try {
+        await Hive.initFlutter();
+        HiveProvider.appBox=await Hive.openBox('app');
+        HiveProvider.goals=await Hive.openBox('goals');
+        HiveProvider.session=await Hive.openBox('session');
+        await HiveProvider.session.clear();
+        await HiveProvider.appBox.put('type', 'items');
+        runApp(const MyApp());
+      } catch (error, stackTrace) {
+        runApp(
+          _StartupErrorApp(
+            errorMessage: error.toString(),
+            stackTrace: stackTrace.toString(),
+          ),
+        );
+      }
+    }, (error, stackTrace) {
+      // Async runtime errors: log silently instead of replacing the running app
+      debugPrint('Runtime async error: $error\n$stackTrace');
+    });
+
+
 }
 class _StartupErrorApp extends StatelessWidget {
   final String errorMessage;
@@ -155,7 +191,8 @@ class MyApp extends StatelessWidget {
       onGenerateRoute: (settings) {
         return MaterialPageRoute(builder: (context) {
           var page = urlStrategy?.getPath();
-          return Dashboard(page: page=="/"?null:page?.split('/').last,);
+          // print(page);
+          return Dashboard(page: page=="/"?null:page?.split('/').lastOrNull,);
         });
       },
     );

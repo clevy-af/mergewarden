@@ -53,22 +53,19 @@ class _ReportBugModalState extends State<ReportBugModal> {
 
   String _formattedReportBody() {
     final desc = _descController.text.trim();
-    final replyTo = _emailController.text.trim();
     return [
       'Bug Description:',
       desc.isEmpty ? '[Describe what happened]' : desc,
       '',
       '---',
-      'App: Merge Warden',
-      if (_mode == BugReportMode.personalEmailMedia && replyTo.isNotEmpty)
-        'Reply Email: $replyTo',
       if (_mode == BugReportMode.personalEmailMedia)
-        'Attachments: [Attach screenshot or video before sending]',
+        'Please Find Attached: [Attach screenshot or video before sending]',
     ].join('\n');
   }
 
   Future<void> _handleSubmit() async {
     final description = _descController.text.trim();
+    final email = _emailController.text.trim();
 
     setState(() {
       _statusMessage = null;
@@ -81,7 +78,6 @@ class _ReportBugModalState extends State<ReportBugModal> {
         return;
       }
 
-      final email = _emailController.text.trim();
       try {
         bool success = await sendBugReport(description, email);
 
@@ -112,7 +108,7 @@ class _ReportBugModalState extends State<ReportBugModal> {
     // Personal Email (+ Media) flow via mailto:
     final subject = Uri.encodeComponent('Merge Warden Bug Report (with Media)');
     final body = Uri.encodeComponent(_formattedReportBody());
-    final mailUri = 'mailto:${sDeveloperEmail}subject=$subject&body=$body';
+    final mailUri = 'mailto:$sDeveloperEmail?subject=$subject${email.isEmpty?'':'&cc=$email'}&body=$body';
 
     web.window.open(mailUri);
     if (!mounted) return;
